@@ -2,6 +2,6 @@
   "name": "hyse-novels-web",
   "version": "0.1.0",
   "private": true,
-  "license": "SEE LICENSE IN LICENSE.md",
+  "license": "SEE LICENSE IN ../../LICENSE.md",
   "type": "module"
 }

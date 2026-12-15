@@ -6,4 +6,4 @@ Hyse Novels is a planned novel reader. The [public directory](public/) contains 
 
 ## 📄 License
 
-Licensed under the [PolyForm Shield License 1.0.0](LICENSE.md).
+Licensed under the [PolyForm Shield License 1.0.0](../../LICENSE.md).

@@ -1,6 +1,6 @@
 # Hyse Web
 
-This monorepo contains Hyse's web applications and shared packages. Each app lives under [`apps/`](apps/) and has its own README, deployment configuration, and software license. A pnpm workspace manages dependencies and shared development tools.
+This monorepo contains Hyse's web applications and shared packages. Each app lives under [`apps/`](apps/) and has its own README and deployment configuration. A pnpm workspace manages dependencies and shared development tools.
 
 ## 🗂️ Projects
 
@@ -37,4 +37,4 @@ For deployment instructions, see the [workspace deployment guide](docs/deploymen
 
 ## 📄 License
 
-Each application and shared package has a `LICENSE.md` in its own directory. The [root license](LICENSE.md) covers shared workspace files.
+The software in this monorepo is licensed under the [PolyForm Shield License 1.0.0](LICENSE.md).

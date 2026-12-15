@@ -50,4 +50,4 @@ For Worker configuration, publishing instructions, custom domains, and release c
 
 ## 📄 License
 
-Licensed under the [PolyForm Shield License 1.0.0](LICENSE.md).
+Licensed under the [PolyForm Shield License 1.0.0](../../LICENSE.md).
