@@ -1,0 +1,136 @@
+type Query {
+  comics: [Comic!]!
+  comic(id: ID!): Comic
+  chapter(id: ID!): Chapter
+  page(id: ID!): Page
+  user(id: ID!): User
+  recommendations: [Recommendation!]!
+  recommendation(id: ID!): Recommendation
+  advertisements: [Advertisement!]
+  advertisement(id: ID!): Advertisement
+}
+
+scalar ComicStructure
+scalar ComicGenre
+scalar ContentWarning
+scalar PageBackgroundTexture
+scalar ComicRole
+scalar SupportedLanguage
+scalar AdvertisementCtaPosition
+
+enum ComicOrientation {
+  landscape
+  portrait
+}
+
+enum ComicDirection {
+  western
+  eastern
+}
+
+enum ThemePreference {
+  system
+  light
+  dark
+}
+
+enum ReadingAxis {
+  horizontal
+  vertical
+}
+
+enum AdvertisementCtaTone {
+  light
+  dark
+}
+
+type Comic {
+  id: ID!
+  title: String!
+  synopsis: String!
+  structure: ComicStructure!
+  direction: ComicDirection!
+  orientation: ComicOrientation!
+  genres: [ComicGenre!]!
+  contentWarnings: [ContentWarning!]!
+  thumbnailUrl: String!
+  coverUrl: String!
+  chapters: [Chapter!]!
+  credits: [Credit!]
+}
+
+type Chapter {
+  id: ID!
+  comicId: ID!
+  title: String!
+  synopsis: String!
+  comic: Comic!
+  pages: [Page!]!
+  credits: [Credit!]!
+}
+
+type Page {
+  id: ID!
+  chapterId: ID!
+  imageUrl: String!
+  imageWidth: Int!
+  imageHeight: Int!
+  backgroundTexture: PageBackgroundTexture
+  chapter: Chapter!
+}
+
+type Credit {
+  user: UserProfile!
+  roles: [ComicRole!]!
+}
+
+type User {
+  profile: UserProfile!
+  preferences: UserPreferences!
+  works: [UserComicWork!]!
+}
+
+type UserProfile {
+  id: ID!
+  username: String!
+  displayName: String
+  avatarUrl: String
+  coverUrl: String
+  preferredLanguage: SupportedLanguage!
+  roles: [ComicRole!]!
+  socialLinks: UserSocialLinks!
+}
+
+type UserPreferences {
+  theme: ThemePreference!
+  readingAxis: ReadingAxis!
+}
+
+type UserSocialLinks {
+  x: String
+  instagram: String
+}
+
+type UserComicWork {
+  comic: Comic!
+  roles: [ComicRole!]!
+}
+
+type Recommendation {
+  id: ID!
+  title: String!
+  comics: [Comic!]!
+}
+
+type Advertisement {
+  id: ID!
+  imageUrl: String!
+  cta: AdvertisementCta!
+}
+
+type AdvertisementCta {
+  url: String!
+  label: String!
+  position: AdvertisementCtaPosition!
+  tone: AdvertisementCtaTone!
+}

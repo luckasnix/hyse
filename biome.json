@@ -12,6 +12,8 @@
       "packages/**",
       "**/*.{md,markdown}",
       "!**/routeTree.gen.ts",
+      "!apps/api/src/modules/comics/generated",
+      "!apps/api/src/modules/comics/mocks/catalog.ts",
       "biome.json",
       "package.json"
     ],

@@ -1,0 +1,40 @@
+{
+  "name": "hyse-api",
+  "version": "0.1.0",
+  "private": true,
+  "license": "SEE LICENSE IN ../../LICENSE.md",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "preview": "wrangler dev --local --port 8787",
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "deploy": "pn run codegen:check && pn run type:check && wrangler deploy",
+    "deploy:check": "pn run build",
+    "cf-typegen": "wrangler types",
+    "codegen": "node codegen.ts",
+    "codegen:check": "node codegen.ts --check",
+    "mocks:sync": "node scripts/sync-mocks.mjs",
+    "mocks:check": "node scripts/sync-mocks.mjs --check",
+    "type:check": "pn run cf-typegen && tsc --noEmit",
+    "check-ci": "biome ci",
+    "test": "vitest",
+    "test:watch": "vitest watch",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@hyse/contracts": "workspace:*",
+    "graphql": "17.1.0",
+    "graphql-yoga": "6.2.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.11.3",
+    "@graphql-codegen/core": "7.0.0",
+    "@graphql-codegen/typescript": "7.0.2",
+    "@graphql-codegen/typescript-resolvers": "7.0.1",
+    "@types/node": "26.6.11",
+    "@vitest/coverage-istanbul": "5.1.2",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2",
+    "wrangler": "4.173.1"
+  }
+}

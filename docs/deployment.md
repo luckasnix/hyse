@@ -37,11 +37,12 @@ pn exec wrangler whoami
 Review the Worker name and bindings in the application's Wrangler configuration. From that application's directory, run the deployment script.
 
 ```bash
-pn deploy
+pn run deploy
 ```
 
-Open the published URL and follow the release checks in the application's guide.
+For a public Worker, open the published URL. For a private Worker, verify it through its consumer. Follow the release checks in the application's guide.
 
 ## Application guides
 
+- [Hyse API](../apps/api/docs/deployment.md)
 - [Hyse Comics](../apps/comics/docs/deployment.md)

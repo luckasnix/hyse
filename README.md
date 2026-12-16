@@ -6,9 +6,11 @@ This monorepo contains Hyse's web applications and shared packages. Each app liv
 
 | Project | Description |
 | --- | --- |
+| [Hyse API](apps/api/README.md) | Private GraphQL Worker with a read-only Comics module. |
 | [Hyse Comics](apps/comics/README.md) | Experimental comic reader. |
 | [Hyse Novels](apps/novels/README.md) | Novel reader. Only public assets are available so far. |
 | [Hyse UI](packages/ui/README.md) | Private React UI library for workspace apps (`@hyse/ui-web`). |
+| [Hyse Contracts](packages/contracts/README.md) | Shared API values and TypeScript types, organized by product (`@hyse/contracts`). |
 
 ## 🚀 Getting started
 
@@ -27,6 +29,7 @@ Run these commands from the repository root. Build, type-check, and test command
 | Command | Purpose |
 | --- | --- |
 | `pn dev` or `pn dev:all` | Start all app development servers and watch their shared packages. |
+| `pn dev:api` | Start the API at [localhost:8787/comics/graphql](http://localhost:8787/comics/graphql). |
 | `pn build` | Build the workspace packages. |
 | `pn type:check` | Check TypeScript types. |
 | `pn test` | Run the test suites. |

@@ -1,0 +1,89 @@
+name: API
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+    paths:
+      - 'apps/api/**'
+      - 'apps/comics/package.json'
+      - 'apps/comics/src/mocks/**'
+      - 'apps/comics/src/routes/api/**'
+      - 'apps/comics/src/types/**'
+      - 'packages/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - '.nvmrc'
+      - '.gitignore'
+      - '.github/workflows/api.yml'
+      - '.husky/**'
+      - '.vscode/**'
+      - 'biome.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: api-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  HUSKY: '0'
+
+jobs:
+  standard:
+    name: Standard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - name: Check paths on pull requests
+        id: paths
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git diff --quiet "$BASE_SHA" HEAD -- \
+            apps/api apps/comics/package.json apps/comics/src/mocks \
+            apps/comics/src/routes/api apps/comics/src/types packages \
+            package.json pnpm-lock.yaml pnpm-workspace.yaml .nvmrc .gitignore \
+            .github/workflows/api.yml .husky .vscode biome.json
+          then
+            echo 'skip=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Setup pnpm
+        if: steps.paths.outputs.skip != 'true'
+        uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+      - name: Setup Node
+        if: steps.paths.outputs.skip != 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install dependencies
+        if: steps.paths.outputs.skip != 'true'
+        run: pn install --frozen-lockfile
+      - name: Check generated resolver types and mock data
+        if: steps.paths.outputs.skip != 'true'
+        run: |
+          pn -C apps/api run codegen:check
+          pn -C apps/api run mocks:check
+      - name: Check types
+        if: steps.paths.outputs.skip != 'true'
+        run: pn --filter hyse-api... --fail-if-no-match run type:check
+      - name: Check format, lint and import sorting
+        if: steps.paths.outputs.skip != 'true'
+        run: pn exec biome ci .vscode biome.json package.json apps/api packages/contracts
+      - name: Test
+        if: steps.paths.outputs.skip != 'true'
+        run: pn --filter hyse-api... --fail-if-no-match run test:coverage
+      - name: Build Worker locally
+        if: steps.paths.outputs.skip != 'true'
+        run: pn --filter hyse-api... --fail-if-no-match run build

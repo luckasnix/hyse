@@ -5,6 +5,7 @@
   "packageManager": "pnpm@12.23.0",
   "scripts": {
     "dev": "pn run dev:all",
+    "dev:api": "pn -C apps/api run dev",
     "dev:comics": "pn --filter hyse-comics-web... --parallel run dev",
     "dev:all": "pn --filter \"{./apps/*}...\" --parallel run dev",
     "build": "pn -r run build",
