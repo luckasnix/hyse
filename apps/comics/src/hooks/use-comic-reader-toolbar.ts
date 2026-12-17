@@ -6,10 +6,7 @@ import { useCarouselNavigation } from "#/hooks/use-carousel-navigation.ts";
 import type { AxisDirectionOptionType } from "#/types/comics.ts";
 
 export type NavigationButtonPosition =
-  | "farLeft"
-  | "left"
-  | "right"
-  | "farRight";
+  "farLeft" | "left" | "right" | "farRight";
 
 export type NavigationButtonConfig = {
   label: string;
