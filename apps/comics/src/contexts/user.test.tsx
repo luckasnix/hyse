@@ -1,13 +1,12 @@
 import type { ReactNode } from "react";
 import { describe, expect, it } from "vitest";
 import { renderHook } from "vitest-browser-react/pure";
-
-import { signedInUserMock } from "#/mocks/users.ts";
+import { defaultUserMock } from "#/mocks/users.ts";
 
 import { UserProvider, useUser } from "./user.tsx";
 
 const wrapper = ({ children }: { children: ReactNode }) => (
-  <UserProvider user={signedInUserMock}>{children}</UserProvider>
+  <UserProvider user={defaultUserMock}>{children}</UserProvider>
 );
 
 describe("UserContext", () => {
@@ -15,9 +14,9 @@ describe("UserContext", () => {
     const { result } = await renderHook(() => useUser(), { wrapper });
 
     expect(result.current).toEqual({
-      user: signedInUserMock,
+      user: defaultUserMock,
     });
-    expect(result.current.user).toBe(signedInUserMock);
+    expect(result.current.user).toBe(defaultUserMock);
   });
 
   it("provides null when no user is available", async () => {

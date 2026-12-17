@@ -1,9 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-
-import { chaptersMock, comicsMock, creditsMock } from "#/mocks/comics.ts";
-import { usersMock } from "#/mocks/users.ts";
-import type { UserComicWork } from "#/types/comics.ts";
 import type { UserRoles } from "#/types/users.ts";
+import * as catalog from "../-catalog.ts";
 
 export const Route = createFileRoute("/api/users/$userId/works")({
   server: {
@@ -11,7 +8,7 @@ export const Route = createFileRoute("/api/users/$userId/works")({
       GET: async ({ params }) => {
         const { userId } = params;
 
-        const user = usersMock.find(
+        const user = catalog.users.find(
           (currentUser) => currentUser.profile.id === userId,
         );
 
@@ -19,13 +16,13 @@ export const Route = createFileRoute("/api/users/$userId/works")({
           return Response.json({ message: "User not found" }, { status: 404 });
         }
 
-        const rolesByComicId = creditsMock.reduce(
+        const rolesByComicId = catalog.credits.reduce(
           (currentRolesByComicId, currentCredit) => {
             if (currentCredit.userId !== userId) {
               return currentRolesByComicId;
             }
 
-            const chapter = chaptersMock.find(
+            const chapter = catalog.chapters.find(
               (currentChapter) => currentChapter.id === currentCredit.chapterId,
             );
 
@@ -48,7 +45,7 @@ export const Route = createFileRoute("/api/users/$userId/works")({
           new Map<string, Set<UserRoles>>(),
         );
 
-        const works: Array<UserComicWork> = comicsMock
+        const works = catalog.comics
           .map((comic) => {
             const roles = rolesByComicId.get(comic.id);
 

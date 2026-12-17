@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-
-import { advertisementsMock } from "#/mocks/advertisements.ts";
+import * as catalog from "../-catalog.ts";
 
 export const Route = createFileRoute("/api/advertisements/{-$advertisementId}")(
   {
@@ -10,7 +9,7 @@ export const Route = createFileRoute("/api/advertisements/{-$advertisementId}")(
           const { advertisementId } = params;
 
           if (advertisementId) {
-            const advertisement = advertisementsMock.find(
+            const advertisement = catalog.advertisements.find(
               (currentAdvertisement) =>
                 currentAdvertisement.id === advertisementId,
             );
@@ -25,7 +24,7 @@ export const Route = createFileRoute("/api/advertisements/{-$advertisementId}")(
             return Response.json(advertisement);
           }
 
-          return Response.json(advertisementsMock);
+          return Response.json(catalog.advertisements);
         },
       },
     },

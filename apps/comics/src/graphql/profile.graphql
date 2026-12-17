@@ -1,0 +1,20 @@
+query Profile($id: ID!) {
+  user(id: $id) {
+    profile {
+      username
+      displayName
+      avatarUrl
+      coverUrl
+      socialLinks {
+        x
+        instagram
+      }
+    }
+    works {
+      roles
+      comic {
+        ...ComicThumbnail
+      }
+    }
+  }
+}

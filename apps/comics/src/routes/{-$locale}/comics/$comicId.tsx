@@ -3,30 +3,27 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageLayout } from "#/layouts/page-layout.tsx";
 import { ComicNavigationSection } from "#/sections/comic-navigation-section.tsx";
 import { ComicOverviewSection } from "#/sections/comic-overview-section.tsx";
-import { getChapters, getComic } from "#/services/comics.ts";
+import { getComicDetails } from "#/services/comics.ts";
 
 const ComicRoute = () => {
-  const { comic, chapters } = Route.useLoaderData();
+  const comic = Route.useLoaderData();
 
   return (
     <PageLayout>
       <ComicOverviewSection comic={comic} />
-      <ComicNavigationSection comicId={comic.id} chapters={chapters} />
+      <ComicNavigationSection
+        chapters={comic.chapters}
+        credits={comic.credits}
+      />
     </PageLayout>
   );
 };
 
 export const Route = createFileRoute("/{-$locale}/comics/$comicId")({
   component: ComicRoute,
-  loader: async ({ params: { comicId } }) => {
-    const [comic, chapters] = await Promise.all([
-      getComic(comicId),
-      getChapters(comicId),
-    ]);
-
-    return {
-      comic,
-      chapters,
-    };
-  },
+  loader: ({ context, params: { comicId } }) =>
+    context.queryClient.query({
+      queryKey: ["comic", comicId],
+      queryFn: () => getComicDetails({ data: { id: comicId } }),
+    }),
 });

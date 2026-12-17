@@ -8,11 +8,11 @@ import { useTranslation } from "react-i18next";
 
 import { ListState } from "#/components/list-state.tsx";
 import { roleLabelsFrom } from "#/constants/users.ts";
-import type { CreditWithUser } from "#/types/comics.ts";
+import type { CreditItemFragment } from "#/graphql/generated/graphql.ts";
 import { keyFromCredit, rolesFromCredit } from "#/utils/users.ts";
 
 export type CreditListProps = Readonly<{
-  credits: Array<CreditWithUser>;
+  credits: Array<CreditItemFragment>;
   onCreditClick: (userId: string) => void;
 }>;
 

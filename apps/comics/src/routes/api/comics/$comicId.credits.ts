@@ -1,9 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-
-import { chaptersMock, creditsMock } from "#/mocks/comics.ts";
-import { usersMock } from "#/mocks/users.ts";
-import type { CreditWithUser } from "#/types/comics.ts";
 import type { UserRoles } from "#/types/users.ts";
+import * as catalog from "../-catalog.ts";
 
 export const Route = createFileRoute("/api/comics/$comicId/credits")({
   server: {
@@ -12,12 +9,12 @@ export const Route = createFileRoute("/api/comics/$comicId/credits")({
         const { comicId } = params;
 
         const chapterIds = new Set(
-          chaptersMock
+          catalog.chapters
             .filter((currentChapter) => currentChapter.comicId === comicId)
             .map((currentChapter) => currentChapter.id),
         );
 
-        const rolesByUserId = creditsMock.reduce(
+        const rolesByUserId = catalog.credits.reduce(
           (currentRolesByUserId, currentCredit) => {
             if (!chapterIds.has(currentCredit.chapterId)) {
               return currentRolesByUserId;
@@ -38,11 +35,9 @@ export const Route = createFileRoute("/api/comics/$comicId/credits")({
           new Map<string, Set<UserRoles>>(),
         );
 
-        const credits: Array<CreditWithUser> = Array.from(
-          rolesByUserId.entries(),
-        )
+        const credits = Array.from(rolesByUserId.entries())
           .map(([userId, roles]) => {
-            const user = usersMock.find(
+            const user = catalog.users.find(
               (currentUser) => currentUser.profile.id === userId,
             );
 

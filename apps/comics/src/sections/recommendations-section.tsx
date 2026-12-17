@@ -2,14 +2,14 @@ import Stack from "@mui/material/Stack";
 import type { SxProps, Theme } from "@mui/material/styles";
 
 import { RecommendationShelf } from "#/components/recommendation-shelf.tsx";
-import type { Recommendation } from "#/types/recommendations.ts";
+import type { HomeQuery } from "#/graphql/generated/graphql.ts";
 
 const containerStyle: SxProps<Theme> = {
   width: "100%",
 };
 
 export type RecommendationsSectionProps = Readonly<{
-  recommendations: Array<Recommendation>;
+  recommendations: HomeQuery["recommendations"];
 }>;
 
 export const RecommendationsSection = ({

@@ -5,7 +5,7 @@ import Typography from "@mui/material/Typography";
 import type { CSSProperties } from "react";
 
 import { imageDimensions } from "#/constants/common.ts";
-import type { Comic } from "#/types/comics.ts";
+import type { ComicDetailsQuery } from "#/graphql/generated/graphql.ts";
 
 const containerStyle: SxProps<Theme> = {
   marginBottom: 5,
@@ -28,7 +28,7 @@ const genreStyle: SxProps<Theme> = {
 };
 
 export type ComicOverviewSectionProps = Readonly<{
-  comic: Comic;
+  comic: Omit<NonNullable<ComicDetailsQuery["comic"]>, "chapters" | "credits">;
 }>;
 
 export const ComicOverviewSection = ({ comic }: ComicOverviewSectionProps) => (

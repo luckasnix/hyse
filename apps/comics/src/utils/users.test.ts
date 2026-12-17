@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest";
-
-import { comicsMock } from "#/mocks/comics.ts";
-import { usersMock } from "#/mocks/users.ts";
-import type { CreditWithUser, UserComicWork } from "#/types/comics.ts";
+import { multiRoleCreditMock, writerCreditMock } from "#/mocks/credits.ts";
+import { multiRoleWorkMock, writerWorkMock } from "#/mocks/works.ts";
 
 import {
   keyFromCredit,
@@ -13,29 +11,9 @@ import {
   rolesFromUserComicWork,
 } from "./users.ts";
 
-const singleRoleCreditMock: CreditWithUser = {
-  user: usersMock[1].profile,
-  roles: ["comics:writer"],
-};
-
-const multiRoleCreditMock: CreditWithUser = {
-  user: usersMock[0].profile,
-  roles: ["comics:writer", "comics:editor"],
-};
-
-const singleRoleWorkMock: UserComicWork = {
-  comic: comicsMock[0],
-  roles: ["comics:writer"],
-};
-
-const multiRoleWorkMock: UserComicWork = {
-  comic: comicsMock[1],
-  roles: ["comics:writer", "comics:editor"],
-};
-
 describe("rolesFromCredit()", () => {
   it("returns the roles array for single-role credits", () => {
-    expect(rolesFromCredit(singleRoleCreditMock)).toEqual(["comics:writer"]);
+    expect(rolesFromCredit(writerCreditMock)).toEqual(["comics:writer"]);
   });
 
   it("returns the roles array for multi-role credits", () => {
@@ -57,16 +35,14 @@ describe("roleLabelFromCredit()", () => {
 describe("keyFromCredit()", () => {
   it("builds a stable key from the user id and roles", () => {
     expect(keyFromCredit(multiRoleCreditMock)).toBe(
-      "xhMmYL0qjhVK:comics:writer,comics:editor",
+      `${multiRoleCreditMock.user.id}:comics:writer,comics:editor`,
     );
   });
 });
 
 describe("rolesFromUserComicWork()", () => {
   it("returns the roles array for single-role works", () => {
-    expect(rolesFromUserComicWork(singleRoleWorkMock)).toEqual([
-      "comics:writer",
-    ]);
+    expect(rolesFromUserComicWork(writerWorkMock)).toEqual(["comics:writer"]);
   });
 
   it("returns the roles array for multi-role works", () => {
@@ -88,7 +64,7 @@ describe("roleLabelFromUserComicWork()", () => {
 describe("keyFromUserComicWork()", () => {
   it("builds a stable key from the comic id and roles", () => {
     expect(keyFromUserComicWork(multiRoleWorkMock)).toBe(
-      `${comicsMock[1].id}:comics:writer,comics:editor`,
+      `${multiRoleWorkMock.comic.id}:comics:writer,comics:editor`,
     );
   });
 });

@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-
-import { pagesMock } from "#/mocks/comics.ts";
+import * as catalog from "../-catalog.ts";
 
 export const Route = createFileRoute("/api/pages/$pageId")({
   server: {
@@ -8,7 +7,9 @@ export const Route = createFileRoute("/api/pages/$pageId")({
       GET: async ({ params }) => {
         const { pageId } = params;
 
-        const page = pagesMock.find((currentPage) => currentPage.id === pageId);
+        const page = catalog.pages.find(
+          (currentPage) => currentPage.id === pageId,
+        );
 
         if (!page) {
           return Response.json({ message: "Page not found" }, { status: 404 });

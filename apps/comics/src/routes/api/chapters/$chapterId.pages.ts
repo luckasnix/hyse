@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-
-import { pagesMock } from "#/mocks/comics.ts";
+import * as catalog from "../-catalog.ts";
 
 export const Route = createFileRoute("/api/chapters/$chapterId/pages")({
   server: {
@@ -8,7 +7,7 @@ export const Route = createFileRoute("/api/chapters/$chapterId/pages")({
       GET: async ({ params }) => {
         const { chapterId } = params;
 
-        const pages = pagesMock.filter(
+        const pages = catalog.pages.filter(
           (currentPage) => currentPage.chapterId === chapterId,
         );
 

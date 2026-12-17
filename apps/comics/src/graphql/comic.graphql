@@ -1,0 +1,14 @@
+query ComicDetails($id: ID!) {
+  comic(id: $id) {
+    title
+    synopsis
+    coverUrl
+    genres
+    chapters {
+      ...ChapterItem
+    }
+    credits {
+      ...CreditItem
+    }
+  }
+}

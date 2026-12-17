@@ -1,0 +1,20 @@
+fragment ChapterItem on Chapter {
+  id
+  title
+  synopsis
+}
+
+fragment CreditItem on Credit {
+  roles
+  user {
+    id
+    username
+    avatarUrl
+  }
+}
+
+fragment ComicThumbnail on Comic {
+  id
+  title
+  thumbnailUrl
+}

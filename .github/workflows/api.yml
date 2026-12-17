@@ -8,13 +8,14 @@ on:
     paths:
       - 'apps/api/**'
       - 'apps/comics/package.json'
-      - 'apps/comics/src/mocks/**'
+      - 'apps/comics/src/graphql/**'
       - 'apps/comics/src/routes/api/**'
       - 'apps/comics/src/types/**'
       - 'packages/**'
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
+      - 'workers.env'
       - '.nvmrc'
       - '.gitignore'
       - '.github/workflows/api.yml'
@@ -49,9 +50,9 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           if git diff --quiet "$BASE_SHA" HEAD -- \
-            apps/api apps/comics/package.json apps/comics/src/mocks \
+            apps/api apps/comics/package.json apps/comics/src/graphql \
             apps/comics/src/routes/api apps/comics/src/types packages \
-            package.json pnpm-lock.yaml pnpm-workspace.yaml .nvmrc .gitignore \
+            package.json pnpm-lock.yaml pnpm-workspace.yaml workers.env .nvmrc .gitignore \
             .github/workflows/api.yml .husky .vscode biome.json
           then
             echo 'skip=true' >> "$GITHUB_OUTPUT"
@@ -70,11 +71,9 @@ jobs:
       - name: Install dependencies
         if: steps.paths.outputs.skip != 'true'
         run: pn install --frozen-lockfile
-      - name: Check generated resolver types and mock data
+      - name: Check generated resolver types
         if: steps.paths.outputs.skip != 'true'
-        run: |
-          pn -C apps/api run codegen:check
-          pn -C apps/api run mocks:check
+        run: pn -C apps/api run codegen:check
       - name: Check types
         if: steps.paths.outputs.skip != 'true'
         run: pn --filter hyse-api... --fail-if-no-match run type:check

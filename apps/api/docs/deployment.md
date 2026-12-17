@@ -7,7 +7,6 @@ The [Wrangler configuration](../wrangler.jsonc) defines the private `hyse-api` W
 Install dependencies as described in the [workspace guide](../../../docs/deployment.md). Run these commands from `apps/api`.
 
 ```bash
-pn mocks:check
 pn codegen:check
 pn type:check
 pn test:coverage
@@ -37,7 +36,7 @@ pn exec wrangler whoami
 pn run deploy
 ```
 
-The current Comics frontend has no API binding. During the frontend migration, merge the following fragment into [its Wrangler configuration](../../comics/wrangler.jsonc) in the same Cloudflare account.
+The [Comics configuration](../../comics/wrangler.jsonc) declares the binding below. Both projects set the same [local Worker registry](https://developers.cloudflare.com/cf/environment-variables/) in their development and preview scripts. Run `pn dev:comics` from the workspace root to start both Workers, or leave the API preview running while starting the built Comics preview.
 
 ```json
 {
@@ -45,10 +44,10 @@ The current Comics frontend has no API binding. During the frontend migration, m
 }
 ```
 
-Regenerate the consumer's types with `pn -C apps/comics cf-typegen` from the repository root. Server-side code can then POST known operations to `env.HYSE_API.fetch("https://hyse-api/comics/graphql", options)`. The binding selects the target Worker without public DNS. Validate variables on the server and keep arbitrary query text out of browser-facing functions.
+After binding changes, regenerate the consumer's environment types with `pn -C apps/comics cf-typegen` from the repository root. The [server functions](../../comics/src/services/comics.ts) validate IDs and send known operations through `env.HYSE_API.fetch`. The binding selects the target Worker without public DNS. Run `pn -C apps/comics test:smoke` with both Workers running.
 
 ## Release checks and rollback
 
-- After the binding is in place, run the smoke query through the consumer and verify the homepage, reader, comic details and user profile via direct URLs and client navigation. Verify that the reader's credits load when the panel opens.
+- Verify the homepage, reader, comic details and user profile via direct URLs and client navigation. Verify that the reader's credits load when the panel opens.
 - Preserve old fields while rolling out new consumers. If both Workers need a rollback, restore the compatible frontend first, then run `pn exec wrangler rollback <VERSION_ID>` from `apps/api` with a verified previous API version. Repeat the smoke checks.
 - The current prototype uses only in-memory records and external image URLs. It has no database, storage bindings or application secrets. Replace mock preference access with authenticated access before using real user data. Keep local secrets in `.dev.vars` and manage production values with [Wrangler secrets](https://developers.cloudflare.com/workers/configuration/secrets/).

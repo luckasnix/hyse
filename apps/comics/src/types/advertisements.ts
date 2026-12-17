@@ -1,23 +1,5 @@
-export type AdvertisementCtaPosition =
-  | "top-left"
-  | "top-center"
-  | "top-right"
-  | "center-left"
-  | "center"
-  | "center-right"
-  | "bottom-left"
-  | "bottom-center"
-  | "bottom-right";
+import type { HomeQuery } from "#/graphql/generated/graphql.ts";
 
-export type AdvertisementCtaTone = "light" | "dark";
-
-export type Advertisement = {
-  id: string;
-  imageUrl: string;
-  cta: {
-    url: string;
-    label: string;
-    position: AdvertisementCtaPosition;
-    tone: AdvertisementCtaTone;
-  };
-};
+export type { AdvertisementCtaPosition } from "@hyse/contracts/comics";
+export type { AdvertisementCtaTone } from "#/graphql/generated/graphql.ts";
+export type Advertisement = NonNullable<HomeQuery["advertisements"]>[number];

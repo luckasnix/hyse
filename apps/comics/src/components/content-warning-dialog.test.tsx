@@ -1,22 +1,19 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { cleanup, render } from "vitest-browser-react/pure";
-
-import { comicsMock } from "#/mocks/comics.ts";
+import { comicWithContentWarningsMock } from "#/mocks/comics.ts";
 
 import {
   ContentWarningDialog,
   type ContentWarningDialogProps,
 } from "./content-warning-dialog.tsx";
 
-const comic = comicsMock[3];
-
 const onConfirmSpy = vi.fn();
 const onCancelSpy = vi.fn();
 
 const defaultProps: ContentWarningDialogProps = {
-  contentWarnings: comic.contentWarnings,
-  comicTitle: comic.title,
+  contentWarnings: comicWithContentWarningsMock.contentWarnings,
+  comicTitle: comicWithContentWarningsMock.title,
   open: true,
   onConfirm: onConfirmSpy,
   onCancel: onCancelSpy,
@@ -37,7 +34,9 @@ describe("<ContentWarningDialog />", () => {
   it("renders the comic title in the description", async () => {
     await renderComponent();
 
-    await expect.element(page.getByText("Blood and Gold")).toBeInTheDocument();
+    await expect
+      .element(page.getByText(comicWithContentWarningsMock.title))
+      .toBeInTheDocument();
   });
 
   it("renders all content warning chips", async () => {

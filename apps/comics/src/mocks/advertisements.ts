@@ -1,26 +1,28 @@
 import type { Advertisement } from "#/types/advertisements.ts";
 
-export const advertisementsMock: Array<Advertisement> = [
-  {
-    id: "the-gospel-of-the-presence",
-    imageUrl:
-      "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/advertisements/home/ad-1.webp",
-    cta: {
-      url: "https://evangelhodapresenca.com",
-      label: "Saiba mais",
-      position: "bottom-left",
-      tone: "light",
-    },
+export const festivalAdvertisementMock: Advertisement = {
+  id: "harbor-comics-festival",
+  imageUrl: "https://cdn.example.com/events/harbor-comics-festival.webp",
+  cta: {
+    url: "https://harborfest.example.com/tickets",
+    label: "Get tickets",
+    position: "bottom-left",
+    tone: "light",
   },
-  {
-    id: "active-listening",
-    imageUrl:
-      "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/advertisements/home/ad-2.webp",
-    cta: {
-      url: "https://escutaativa.métodoada.com",
-      label: "Saiba mais",
-      position: "bottom-left",
-      tone: "light",
-    },
+};
+
+export const workshopAdvertisementMock: Advertisement = {
+  id: "ink-and-paper-workshop",
+  imageUrl: "https://cdn.example.com/workshops/ink-and-paper.webp",
+  cta: {
+    url: "https://inkstudio.example.com/workshops/ink-and-paper",
+    label: "Join the workshop",
+    position: "bottom-right",
+    tone: "dark",
   },
+};
+
+export const homeAdvertisementsMock = [
+  festivalAdvertisementMock,
+  workshopAdvertisementMock,
 ];

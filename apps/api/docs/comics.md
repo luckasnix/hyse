@@ -47,5 +47,6 @@ A missing ID returns `null`. A known parent with no matching children returns an
 Run the following commands from `apps/api`. Commit regenerated files alongside the changes that produced them.
 
 - Edit the schema, run `pn codegen` and update the resolvers. [GraphQL Code Generator](../codegen.ts) uses local SDL and maps parent objects to repository records. The [scalar definitions in `@hyse/contracts/comics`](../../../packages/contracts/src/comics.ts) preserve literal values such as `comics:writer` and `single-panel`.
-- While REST owns the [source mocks](../../comics/src/mocks/), change them there and run `pn mocks:sync`. The script snapshots only the records needed by the API. The Worker bundle never imports the web app. When retiring REST, make the catalog API-owned and remove the temporary synchronization and REST comparison steps.
+- Check the [web operations](../../comics/src/graphql/) against the same schema with `pn -C ../comics codegen:check`. Update the operations as needed and run `pn -C ../comics codegen` to regenerate the client documents. Both generators run offline.
+- The API owns the [in-memory catalog](../src/modules/comics/mocks/catalog.ts). The [legacy REST catalog](../../comics/src/routes/api/-catalog.ts) is a frozen reference for the 14 REST operations. Run `pn test` to detect differences during migration. Remove the reference with the REST routes in stage 3.
 - Run `pn type:check` to regenerate the local Worker environment types and check TypeScript. These environment types are independent of the GraphQL resolver types.

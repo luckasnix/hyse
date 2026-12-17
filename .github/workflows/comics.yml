@@ -7,10 +7,12 @@ on:
       - main
     paths:
       - 'apps/comics/**'
+      - 'apps/api/**'
       - 'packages/**'
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
+      - 'workers.env'
       - '.nvmrc'
       - '.gitignore'
       - '.github/workflows/comics.yml'
@@ -44,7 +46,11 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          if git diff --quiet "$BASE_SHA" HEAD -- apps/comics packages package.json pnpm-lock.yaml pnpm-workspace.yaml .nvmrc .gitignore .github/workflows/comics.yml .husky .vscode biome.json; then
+          if git diff --quiet "$BASE_SHA" HEAD -- \
+            apps/comics apps/api packages package.json pnpm-lock.yaml \
+            pnpm-workspace.yaml workers.env .nvmrc .gitignore .github/workflows/comics.yml \
+            .husky .vscode biome.json
+          then
             echo 'skip=true' >> "$GITHUB_OUTPUT"
           fi
       - name: Setup pnpm
@@ -61,6 +67,9 @@ jobs:
       - name: Install dependencies
         if: steps.paths.outputs.skip != 'true'
         run: pn install --frozen-lockfile
+      - name: Validate GraphQL operations and generated types
+        if: steps.paths.outputs.skip != 'true'
+        run: pn -C apps/comics run codegen:check
       - name: Install Chromium
         if: steps.paths.outputs.skip != 'true'
         run: pn -C apps/comics exec playwright install --with-deps chromium
@@ -78,3 +87,10 @@ jobs:
       - name: Build
         if: steps.paths.outputs.skip != 'true'
         run: pn --filter hyse-comics-web... --fail-if-no-match run build
+      - name: Check SSR and browser navigation with both Workers
+        if: steps.paths.outputs.skip != 'true'
+        run: |
+          pn --filter hyse-api --filter hyse-comics-web --parallel run preview &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          pn -C apps/comics run test:smoke

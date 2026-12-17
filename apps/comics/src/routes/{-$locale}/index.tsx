@@ -3,8 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageLayout } from "#/layouts/page-layout.tsx";
 import { AdvertisementsSection } from "#/sections/advertisements-section.tsx";
 import { RecommendationsSection } from "#/sections/recommendations-section.tsx";
-import { getAdvertisements } from "#/services/advertisements.ts";
-import { getRecommendations } from "#/services/recommendations.ts";
+import { getHome } from "#/services/comics.ts";
 
 const HomeRoute = () => {
   const { recommendations, advertisements } = Route.useLoaderData();
@@ -19,15 +18,9 @@ const HomeRoute = () => {
 
 export const Route = createFileRoute("/{-$locale}/")({
   component: HomeRoute,
-  loader: async () => {
-    const [recommendations, advertisements] = await Promise.all([
-      getRecommendations(),
-      getAdvertisements().catch(() => []),
-    ]);
-
-    return {
-      recommendations,
-      advertisements,
-    };
-  },
+  loader: ({ context }) =>
+    context.queryClient.query({
+      queryKey: ["home"],
+      queryFn: () => getHome(),
+    }),
 });

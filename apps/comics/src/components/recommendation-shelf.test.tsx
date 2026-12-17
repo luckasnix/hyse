@@ -1,9 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { cleanup, render } from "vitest-browser-react/pure";
-
 import { UiProvider } from "#/contexts/ui.tsx";
-import { recommendationsMock } from "#/mocks/recommendations.ts";
+import {
+  featuredComicMock,
+  featuredRecommendationMock,
+} from "#/mocks/recommendations.ts";
 
 import {
   RecommendationShelf,
@@ -59,11 +61,9 @@ const setupMock = ({
   });
 };
 
-const recommendation = recommendationsMock[0];
-
 const defaultProps: RecommendationShelfProps = {
-  title: recommendation.title,
-  comics: recommendation.comics,
+  title: featuredRecommendationMock.title,
+  comics: featuredRecommendationMock.comics,
 };
 
 const renderComponent = (overrides: Partial<RecommendationShelfProps> = {}) =>
@@ -80,14 +80,14 @@ describe("<RecommendationShelf />", () => {
     await renderComponent();
 
     await expect
-      .element(page.getByText(recommendation.title))
+      .element(page.getByText(featuredRecommendationMock.title))
       .toBeInTheDocument();
   });
 
   it("renders a card for each comic", async () => {
     await renderComponent();
 
-    for (const comic of recommendation.comics) {
+    for (const comic of featuredRecommendationMock.comics) {
       await expect.element(page.getByText(comic.title)).toBeInTheDocument();
     }
   });
@@ -99,7 +99,7 @@ describe("<RecommendationShelf />", () => {
       .element(page.getByRole("button", { name: "Read" }))
       .not.toBeInTheDocument();
 
-    for (const comic of recommendation.comics) {
+    for (const comic of featuredRecommendationMock.comics) {
       await expect.element(page.getByText(comic.title)).not.toBeInTheDocument();
     }
   });
@@ -154,7 +154,7 @@ describe("<RecommendationShelf />", () => {
 
     expect(navigateSpy).toHaveBeenCalledWith({
       to: "/{-$locale}/comics/$comicId",
-      params: { locale: "en-US", comicId: recommendation.comics[0].id },
+      params: { locale: "en-US", comicId: featuredComicMock.id },
     });
   });
 });

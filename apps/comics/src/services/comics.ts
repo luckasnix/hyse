@@ -1,110 +1,67 @@
-import type { Chapter, Comic, CreditWithUser, Page } from "#/types/comics.ts";
-import { getBaseUrl } from "#/utils/navigation.ts";
+import { notFound } from "@tanstack/react-router";
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
 
-export const getComics = async (): Promise<Array<Comic>> => {
-  const baseUrl = await getBaseUrl();
-  const response = await fetch(`${baseUrl}/api/comics`);
-  if (!response.ok) {
-    throw new Error(
-      `Failed to fetch comics list: ${response.status} ${response.statusText}`,
-    );
-  }
-  const data = (await response.json()) as Array<Comic>;
+import { execute } from "#/graphql/client.server.ts";
+import {
+  ChapterCreditsDocument,
+  ComicDetailsDocument,
+  HomeDocument,
+  ProfileDocument,
+  ReadChapterDocument,
+} from "#/graphql/generated/graphql.ts";
 
-  return data;
-};
+const byId = z.strictObject({
+  id: z
+    .string()
+    .min(1)
+    .max(128)
+    .regex(/^[A-Za-z0-9_-]+$/),
+});
 
-export const getComic = async (comicId: string): Promise<Comic> => {
-  const baseUrl = await getBaseUrl();
-  const response = await fetch(`${baseUrl}/api/comics/${comicId}`);
-  if (!response.ok) {
-    throw new Error(
-      `Failed to fetch comic "${comicId}": ${response.status} ${response.statusText}`,
-    );
-  }
-  const data = (await response.json()) as Comic;
+export const readChapter = createServerFn()
+  .validator(byId)
+  .handler(async ({ data }) => {
+    const { chapter } = await execute(ReadChapterDocument, data);
+    if (!chapter) {
+      throw notFound();
+    }
+    return chapter;
+  });
 
-  return data;
-};
+export const getChapterCredits = createServerFn()
+  .validator(byId)
+  .handler(async ({ data }) => {
+    const { chapter } = await execute(ChapterCreditsDocument, data);
+    return chapter?.credits ?? [];
+  });
 
-export const getComicCredits = async (
-  comicId: string,
-): Promise<Array<CreditWithUser>> => {
-  const baseUrl = await getBaseUrl();
-  const response = await fetch(`${baseUrl}/api/comics/${comicId}/credits`);
-  if (!response.ok) {
-    throw new Error(
-      `Failed to fetch credits for comic "${comicId}": ${response.status} ${response.statusText}`,
-    );
-  }
-  const data = (await response.json()) as Array<CreditWithUser>;
+export const getComicDetails = createServerFn()
+  .validator(byId)
+  .handler(async ({ data }) => {
+    const { comic } = await execute(ComicDetailsDocument, data, [
+      "comic",
+      "credits",
+    ]);
+    if (!comic) {
+      throw notFound();
+    }
+    return { ...comic, credits: comic.credits ?? [] };
+  });
 
-  return data;
-};
+export const getProfile = createServerFn()
+  .validator(byId)
+  .handler(async ({ data }) => {
+    const { user } = await execute(ProfileDocument, data);
+    if (!user) {
+      throw notFound();
+    }
+    return user;
+  });
 
-export const getChapters = async (comicId: string): Promise<Array<Chapter>> => {
-  const baseUrl = await getBaseUrl();
-  const response = await fetch(`${baseUrl}/api/comics/${comicId}/chapters`);
-  if (!response.ok) {
-    throw new Error(
-      `Failed to fetch chapters for comic "${comicId}": ${response.status} ${response.statusText}`,
-    );
-  }
-  const data = (await response.json()) as Array<Chapter>;
-
-  return data;
-};
-
-export const getChapter = async (chapterId: string): Promise<Chapter> => {
-  const baseUrl = await getBaseUrl();
-  const response = await fetch(`${baseUrl}/api/chapters/${chapterId}`);
-  if (!response.ok) {
-    throw new Error(
-      `Failed to fetch chapter "${chapterId}": ${response.status} ${response.statusText}`,
-    );
-  }
-  const data = (await response.json()) as Chapter;
-
-  return data;
-};
-
-export const getChapterCredits = async (
-  chapterId: string,
-): Promise<Array<CreditWithUser>> => {
-  const baseUrl = await getBaseUrl();
-  const response = await fetch(`${baseUrl}/api/chapters/${chapterId}/credits`);
-  if (!response.ok) {
-    throw new Error(
-      `Failed to fetch credits for chapter "${chapterId}": ${response.status} ${response.statusText}`,
-    );
-  }
-  const data = (await response.json()) as Array<CreditWithUser>;
-
-  return data;
-};
-
-export const getPages = async (chapterId: string): Promise<Array<Page>> => {
-  const baseUrl = await getBaseUrl();
-  const response = await fetch(`${baseUrl}/api/chapters/${chapterId}/pages`);
-  if (!response.ok) {
-    throw new Error(
-      `Failed to fetch pages for chapter "${chapterId}": ${response.status} ${response.statusText}`,
-    );
-  }
-  const data = (await response.json()) as Array<Page>;
-
-  return data;
-};
-
-export const getPage = async (pageId: string): Promise<Page> => {
-  const baseUrl = await getBaseUrl();
-  const response = await fetch(`${baseUrl}/api/pages/${pageId}`);
-  if (!response.ok) {
-    throw new Error(
-      `Failed to fetch page "${pageId}": ${response.status} ${response.statusText}`,
-    );
-  }
-  const data = (await response.json()) as Page;
-
-  return data;
-};
+export const getHome = createServerFn().handler(async () => {
+  const { recommendations, advertisements } = await execute(HomeDocument, {}, [
+    "advertisements",
+  ]);
+  return { recommendations, advertisements: advertisements ?? [] };
+});

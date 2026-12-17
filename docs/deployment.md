@@ -19,13 +19,15 @@ pn type:check
 pn deploy:check
 ```
 
-The dry run builds the Worker and validates its deployment bundle locally. Start the production preview from the same directory.
+The dry run builds the Worker and validates its deployment bundle locally. To preview Comics with its private API, run both previews from the repository root after building Comics.
 
 ```bash
-pn preview
+pn --filter hyse-api --filter hyse-comics-web --parallel run preview
 ```
 
 ## Publish an application
+
+Publish `hyse-api` first and verify that `hyse-comics-web` targets the same account through `HYSE_API`. Keep the API private. Deploy compatible schema additions before their consumers and retire fields only after every consumer has migrated. Roll back the web app first if both releases need to be reverted.
 
 For the first deployment from your machine, authenticate with Wrangler and verify the Cloudflare account.
 

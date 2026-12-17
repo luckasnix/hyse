@@ -1,21 +1,22 @@
 import Stack from "@mui/material/Stack";
-import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useParams } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
 import { ChapterList } from "#/components/chapter-list.tsx";
 import { CreditList } from "#/components/credit-list.tsx";
 import { TabGroup } from "#/components/tab-group.tsx";
-import { getComicCredits } from "#/services/comics.ts";
-import type { Chapter } from "#/types/comics.ts";
+import type {
+  ChapterItemFragment,
+  CreditItemFragment,
+} from "#/graphql/generated/graphql.ts";
 
 export type ComicNavigationSectionProps = Readonly<{
-  comicId: string;
-  chapters: Array<Chapter>;
+  chapters: Array<ChapterItemFragment>;
+  credits: Array<CreditItemFragment>;
 }>;
 
 export const ComicNavigationSection = ({
-  comicId,
+  credits,
   chapters,
 }: ComicNavigationSectionProps) => {
   const { t } = useTranslation();
@@ -23,11 +24,6 @@ export const ComicNavigationSection = ({
   const { locale } = useParams({ strict: false });
 
   const navigate = useNavigate();
-
-  const { data: credits = [] } = useQuery({
-    queryKey: ["comic-credits", comicId],
-    queryFn: () => getComicCredits(comicId),
-  });
 
   const navigateToChapter = (chapterId: string) => {
     navigate({

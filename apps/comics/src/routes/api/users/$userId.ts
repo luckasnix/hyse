@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-
-import { usersMock } from "#/mocks/users.ts";
+import * as catalog from "../-catalog.ts";
 
 export const Route = createFileRoute("/api/users/$userId")({
   server: {
@@ -8,15 +7,15 @@ export const Route = createFileRoute("/api/users/$userId")({
       GET: async ({ params }) => {
         const { userId } = params;
 
-        const chapter = usersMock.find(
+        const user = catalog.users.find(
           (currentUser) => currentUser.profile.id === userId,
         );
 
-        if (!chapter) {
+        if (!user) {
           return Response.json({ message: "User not found" }, { status: 404 });
         }
 
-        return Response.json(chapter);
+        return Response.json(user);
       },
     },
   },

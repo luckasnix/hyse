@@ -5,7 +5,7 @@ import Stack from "@mui/material/Stack";
 import type { SxProps, Theme } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
 import { IconX } from "@tabler/icons-react";
-import { useQuery } from "@tanstack/react-query";
+import { skipToken, useQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useParams } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
@@ -64,8 +64,10 @@ export const ComicReaderDrawer = ({
     isError: didChapterCreditsError,
   } = useQuery({
     queryKey: ["chapter-credits", currentChapterId],
-    queryFn: () => getChapterCredits(currentChapterId ?? ""),
-    enabled: isOpen && !!currentChapterId,
+    queryFn:
+      isOpen && currentChapterId
+        ? () => getChapterCredits({ data: { id: currentChapterId } })
+        : skipToken,
   });
 
   const navigateToChapter = (chapterId: string) => {

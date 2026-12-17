@@ -1,36 +1,36 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 import { cleanup, render } from "vitest-browser-react/pure";
-
-import { ComicProvider } from "#/contexts/comic.tsx";
+import { type ComicContextValue, ComicProvider } from "#/contexts/comic.tsx";
 import { UserProvider } from "#/contexts/user.tsx";
-import { chaptersMock, comicsMock, pagesMock } from "#/mocks/comics.ts";
-import { signedInUserMock, usersMock } from "#/mocks/users.ts";
-import type { Comic, Page } from "#/types/comics.ts";
+import { easternComicMock, westernComicMock } from "#/mocks/comics.ts";
+import {
+  landscapePageMock,
+  plainPageMock,
+  texturedPageMock,
+} from "#/mocks/pages.ts";
+import { defaultReaderMock } from "#/mocks/reader.ts";
+import { defaultUserMock, horizontalReaderMock } from "#/mocks/users.ts";
 import type { User } from "#/types/users.ts";
 
-import { ComicReaderViewport } from "./comic-reader-viewport.tsx";
+import {
+  ComicReaderViewport,
+  type ComicReaderViewportProps,
+} from "./comic-reader-viewport.tsx";
 
-const easternComic = comicsMock[0];
-const westernComic = comicsMock[1];
-const chapters = chaptersMock.slice(0, 2);
-const pages = pagesMock.slice(0, 3);
-
-const carouselRefSpy = (() => {}) as unknown as ReturnType<
-  typeof import("embla-carousel-react").default
->[0];
+const carouselRefSpy: ComicReaderViewportProps["carouselRef"] = () => {};
 
 type RenderComponentOptions = {
-  comic: Comic;
+  comic: ComicContextValue["comic"];
   user: User | null;
-  pages: Array<Page>;
+  pages: ComicContextValue["pages"];
   isZoomEnabled: boolean;
 };
 
 const defaultRenderOptions: RenderComponentOptions = {
-  comic: easternComic,
-  user: signedInUserMock,
-  pages,
+  comic: easternComicMock,
+  user: defaultUserMock,
+  pages: defaultReaderMock.pages,
   isZoomEnabled: false,
 };
 
@@ -45,11 +45,10 @@ const renderReaderViewport = (
   return (
     <UserProvider user={user}>
       <ComicProvider
+        {...defaultReaderMock}
         comic={comic}
-        chapters={chapters}
         pages={pages}
         currentComicId={comic.id}
-        currentChapterId={chapters[0].id}
       >
         <ComicReaderViewport
           carouselRef={carouselRefSpy}
@@ -103,7 +102,7 @@ describe("<ComicReaderViewport />", () => {
 
     const images = getImages();
 
-    expect(images).toHaveLength(pages.length);
+    expect(images).toHaveLength(defaultReaderMock.pages.length);
   });
 
   it("renders unique alt text with the comic title and page position", async () => {
@@ -114,7 +113,7 @@ describe("<ComicReaderViewport />", () => {
     for (const [index, image] of images.entries()) {
       expect(image).toHaveAttribute(
         "alt",
-        `${easternComic.title} page ${index + 1} of ${pages.length}`,
+        `${easternComicMock.title} page ${index + 1} of ${defaultReaderMock.pages.length}`,
       );
     }
   });
@@ -125,7 +124,10 @@ describe("<ComicReaderViewport />", () => {
     const images = getImages();
 
     for (const [index, image] of images.entries()) {
-      expect(image).toHaveAttribute("src", pages[index].imageUrl);
+      expect(image).toHaveAttribute(
+        "src",
+        defaultReaderMock.pages[index].imageUrl,
+      );
     }
   });
 
@@ -232,11 +234,7 @@ describe("<ComicReaderViewport />", () => {
   });
 
   it("applies background texture style when page has a background texture", async () => {
-    const pagesWithTexture = pagesMock.filter(
-      (page) => page.backgroundTexture !== null,
-    );
-
-    await renderComponent({ pages: pagesWithTexture.slice(0, 2) });
+    await renderComponent({ pages: [texturedPageMock] });
 
     const images = getImages();
 
@@ -249,11 +247,7 @@ describe("<ComicReaderViewport />", () => {
   });
 
   it("does not apply background texture style when page has no background texture", async () => {
-    const pagesWithoutTexture = pagesMock.filter(
-      (page) => page.backgroundTexture === null,
-    );
-
-    await renderComponent({ pages: pagesWithoutTexture.slice(0, 2) });
+    await renderComponent({ pages: [plainPageMock, landscapePageMock] });
 
     const images = getImages();
 
@@ -265,7 +259,7 @@ describe("<ComicReaderViewport />", () => {
   });
 
   it("renders with column direction for vertical reading axis", async () => {
-    await renderComponent({ user: signedInUserMock });
+    await renderComponent({ user: defaultUserMock });
 
     const images = getImages();
     const slideContainer = images[0].parentElement?.parentElement;
@@ -286,9 +280,10 @@ describe("<ComicReaderViewport />", () => {
   });
 
   it("renders with row direction for horizontal reading axis and western comic", async () => {
-    const horizontalUser = usersMock[2];
-
-    await renderComponent({ user: horizontalUser, comic: westernComic });
+    await renderComponent({
+      user: horizontalReaderMock,
+      comic: westernComicMock,
+    });
 
     const images = getImages();
     const slideContainer = images[0].parentElement?.parentElement;
@@ -300,9 +295,10 @@ describe("<ComicReaderViewport />", () => {
   });
 
   it("renders with row-reverse direction for horizontal reading axis and eastern comic", async () => {
-    const horizontalUser = usersMock[2];
-
-    await renderComponent({ user: horizontalUser, comic: easternComic });
+    await renderComponent({
+      user: horizontalReaderMock,
+      comic: easternComicMock,
+    });
 
     const images = getImages();
     const slideContainer = images[0].parentElement?.parentElement;

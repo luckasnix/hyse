@@ -18,7 +18,7 @@ Follow the [workspace setup instructions](../../README.md#-getting-started) to i
 pn dev:api
 ```
 
-Open [GraphiQL](http://localhost:8787/comics/graphql) and try the [chapter query](docs/comics.md#read-a-chapter). The Comics module serves mock data while the web app continues to use its existing REST routes.
+Open [GraphiQL](http://localhost:8787/comics/graphql) and try the [chapter query](docs/comics.md#read-a-chapter). To run the web app, API and Hyse UI together, use `pn dev:comics` instead. The web Worker calls the private API through `HYSE_API`. The REST routes remain available for parity tests.
 
 To start the API from `apps/api`, run `pn dev`. Run the testing and preview commands below from that directory.
 
@@ -26,15 +26,14 @@ To start the API from `apps/api`, run `pn dev`. Run the testing and preview comm
 
 The [test setup](test/rest-reference.mjs) calls the 14 Comics REST operations in Node.js for all mock IDs. Vitest sends equivalent GraphQL queries to the Worker and compares complete responses, including order and nullable fields. Neither server needs to be running.
 
-| Command            | Purpose                                     |
-| ------------------ | ------------------------------------------- |
-| `pn test`          | Run the test suite once.                    |
-| `pn test:watch`    | Rerun tests as files change.                |
-| `pn test:coverage` | Generate a coverage report.                 |
-| `pn codegen:check` | Check the generated resolver types.         |
-| `pn mocks:check`   | Check the catalog against the Comics mocks. |
+| Command            | Purpose                             |
+| ------------------ | ----------------------------------- |
+| `pn test`          | Run the test suite once.            |
+| `pn test:watch`    | Rerun tests as files change.        |
+| `pn test:coverage` | Generate a coverage report.         |
+| `pn codegen:check` | Check the generated resolver types. |
 
-See the [Comics module guide](docs/comics.md#maintaining-the-contract) for instructions on regenerating the types and mock data.
+See the [Comics module guide](docs/comics.md#maintaining-the-contract) for instructions on regenerating the types and maintaining the [in-memory catalog](src/modules/comics/mocks/catalog.ts).
 
 ## 📦 Production preview
 

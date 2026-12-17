@@ -1,3 +1,4 @@
+import { supportedLanguageValues } from "@hyse/contracts/comics";
 import type { AxisOptionType } from "#/types/comics.ts";
 import type {
   ReadingAxis,
@@ -10,10 +11,8 @@ export const fallbackTheme = "system" satisfies ThemePreference;
 
 export const fallbackLanguage = "en-US" satisfies SupportedLanguage;
 
-export const supportedLanguages: readonly SupportedLanguage[] = [
-  "en-US",
-  "pt-BR",
-];
+export const supportedLanguages: readonly SupportedLanguage[] =
+  supportedLanguageValues;
 
 export const fallbackReadingAxis = "vertical" satisfies ReadingAxis;
 

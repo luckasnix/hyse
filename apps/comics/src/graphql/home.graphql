@@ -1,0 +1,20 @@
+query Home {
+  recommendations {
+    id
+    title
+    comics {
+      ...ComicThumbnail
+      synopsis
+    }
+  }
+  advertisements {
+    id
+    imageUrl
+    cta {
+      url
+      label
+      position
+      tone
+    }
+  }
+}

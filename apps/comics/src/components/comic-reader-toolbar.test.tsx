@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { cleanup, render } from "vitest-browser-react/pure";
-
 import { ComicProvider } from "#/contexts/comic.tsx";
-import { chaptersMock, comicsMock, pagesMock } from "#/mocks/comics.ts";
+import { westernComicMock } from "#/mocks/comics.ts";
+import { defaultReaderMock } from "#/mocks/reader.ts";
 
 import {
   ComicReaderToolbar,
@@ -29,10 +29,6 @@ vi.mock("@tanstack/react-hotkeys", () => ({
   useHotkey: vi.fn(),
 }));
 
-const comic = comicsMock[0];
-const chapters = chaptersMock.slice(0, 2);
-const pages = pagesMock.slice(0, 2);
-
 const enterFullscreenSpy = vi.fn();
 const exitFullscreenSpy = vi.fn();
 const toggleFullscreenSpy = vi.fn();
@@ -54,13 +50,7 @@ const defaultProps: ComicReaderToolbarProps = {
 
 const renderComponent = (overrides: Partial<ComicReaderToolbarProps> = {}) =>
   render(
-    <ComicProvider
-      comic={comic}
-      chapters={chapters}
-      pages={pages}
-      currentComicId={comic.id}
-      currentChapterId={chapters[0].id}
-    >
+    <ComicProvider {...defaultReaderMock}>
       <ComicReaderToolbar {...defaultProps} {...overrides} />
     </ComicProvider>,
   );
@@ -103,15 +93,11 @@ describe("<ComicReaderToolbar />", () => {
   });
 
   it("renders the navigation buttons with LTR labels for a western-direction comic", async () => {
-    const westernComic = comicsMock[1];
-
     await render(
       <ComicProvider
-        comic={westernComic}
-        chapters={chapters}
-        pages={pages}
-        currentComicId={westernComic.id}
-        currentChapterId={chapters[0].id}
+        {...defaultReaderMock}
+        comic={westernComicMock}
+        currentComicId={westernComicMock.id}
       >
         <ComicReaderToolbar {...defaultProps} />
       </ComicProvider>,

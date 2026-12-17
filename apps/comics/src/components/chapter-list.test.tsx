@@ -1,14 +1,15 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { cleanup, render } from "vitest-browser-react/pure";
-
-import { chaptersMock } from "#/mocks/comics.ts";
+import {
+  openingChapterMock,
+  orderedChaptersMock,
+  secondChapterMock,
+} from "#/mocks/chapters.ts";
 
 import { ChapterList } from "./chapter-list.tsx";
 
 afterEach(cleanup);
-
-const chapters = chaptersMock.slice(0, 2);
 
 const onChapterClickSpy = vi.fn();
 
@@ -36,7 +37,7 @@ describe("<ChapterList />", () => {
   it("does not show the reverse button for one chapter", async () => {
     await render(
       <ChapterList
-        chapters={[chapters[0]]}
+        chapters={[openingChapterMock]}
         selectedChapterId={null}
         onChapterClick={onChapterClickSpy}
       />,
@@ -50,13 +51,13 @@ describe("<ChapterList />", () => {
   it("renders the chapter titles and synopses", async () => {
     await render(
       <ChapterList
-        chapters={chapters}
+        chapters={orderedChaptersMock}
         selectedChapterId={null}
         onChapterClick={onChapterClickSpy}
       />,
     );
 
-    for (const chapter of chapters) {
+    for (const chapter of orderedChaptersMock) {
       await expect.element(page.getByText(chapter.title)).toBeInTheDocument();
       await expect
         .element(page.getByText(chapter.synopsis))
@@ -65,11 +66,11 @@ describe("<ChapterList />", () => {
   });
 
   it("highlights the selected chapter", async () => {
-    const selectedId = chapters[1].id;
+    const selectedId = secondChapterMock.id;
 
     await render(
       <ChapterList
-        chapters={chapters}
+        chapters={orderedChaptersMock}
         selectedChapterId={selectedId}
         onChapterClick={onChapterClickSpy}
       />,
@@ -80,11 +81,11 @@ describe("<ChapterList />", () => {
 
   it("reverses and restores the chapters while preserving their numbers and input", async () => {
     const user = userEvent.setup();
-    const originalIds = chapters.map((chapter) => chapter.id);
+    const originalIds = orderedChaptersMock.map((chapter) => chapter.id);
 
     await render(
       <ChapterList
-        chapters={chapters}
+        chapters={orderedChaptersMock}
         selectedChapterId={null}
         onChapterClick={onChapterClickSpy}
       />,
@@ -100,7 +101,9 @@ describe("<ChapterList />", () => {
         (item) => item.querySelector(".MuiAvatar-root")?.textContent,
       );
 
-    expect(chapterTitles()).toEqual(chapters.map((chapter) => chapter.title));
+    expect(chapterTitles()).toEqual(
+      orderedChaptersMock.map((chapter) => chapter.title),
+    );
     expect(chapterNumbers()).toEqual(["1", "2"]);
     await expect
       .element(reverseButton)
@@ -109,15 +112,19 @@ describe("<ChapterList />", () => {
     await user.click(reverseButton);
 
     expect(chapterTitles()).toEqual(
-      chapters.map((chapter) => chapter.title).reverse(),
+      orderedChaptersMock.map((chapter) => chapter.title).reverse(),
     );
     expect(chapterNumbers()).toEqual(["2", "1"]);
-    expect(chapters.map((chapter) => chapter.id)).toEqual(originalIds);
+    expect(orderedChaptersMock.map((chapter) => chapter.id)).toEqual(
+      originalIds,
+    );
     await expect.element(reverseButton).toHaveAttribute("aria-pressed", "true");
 
     await user.click(reverseButton);
 
-    expect(chapterTitles()).toEqual(chapters.map((chapter) => chapter.title));
+    expect(chapterTitles()).toEqual(
+      orderedChaptersMock.map((chapter) => chapter.title),
+    );
     expect(chapterNumbers()).toEqual(["1", "2"]);
     await expect
       .element(reverseButton)
@@ -129,18 +136,18 @@ describe("<ChapterList />", () => {
 
     await render(
       <ChapterList
-        chapters={chapters}
+        chapters={orderedChaptersMock}
         selectedChapterId={null}
         onChapterClick={onChapterClickSpy}
       />,
     );
 
-    await user.click(page.getByText(chapters[0].title));
+    await user.click(page.getByText(openingChapterMock.title));
 
-    expect(onChapterClickSpy).toHaveBeenCalledWith(chapters[0].id);
-    await user.click(page.getByText(chapters[1].title));
+    expect(onChapterClickSpy).toHaveBeenCalledWith(openingChapterMock.id);
+    await user.click(page.getByText(secondChapterMock.title));
 
-    expect(onChapterClickSpy).toHaveBeenCalledWith(chapters[1].id);
+    expect(onChapterClickSpy).toHaveBeenCalledWith(secondChapterMock.id);
   });
 
   it("keeps selection and click targets after reversing the chapters", async () => {
@@ -148,8 +155,8 @@ describe("<ChapterList />", () => {
 
     await render(
       <ChapterList
-        chapters={chapters}
-        selectedChapterId={chapters[1].id}
+        chapters={orderedChaptersMock}
+        selectedChapterId={secondChapterMock.id}
         onChapterClick={onChapterClickSpy}
       />,
     );
@@ -158,8 +165,8 @@ describe("<ChapterList />", () => {
 
     expect(getChapterItems()[0]).toHaveClass("Mui-selected");
 
-    await user.click(page.getByText(chapters[1].title));
+    await user.click(page.getByText(secondChapterMock.title));
 
-    expect(onChapterClickSpy).toHaveBeenLastCalledWith(chapters[1].id);
+    expect(onChapterClickSpy).toHaveBeenLastCalledWith(secondChapterMock.id);
   });
 });

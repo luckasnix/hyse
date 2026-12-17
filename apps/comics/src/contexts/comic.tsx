@@ -1,11 +1,13 @@
 import { createContext, type ReactNode, useContext, useMemo } from "react";
 
-import type { Chapter, Comic, Page } from "#/types/comics.ts";
+import type { ReadChapterQuery } from "#/graphql/generated/graphql.ts";
+
+type ReaderChapter = NonNullable<ReadChapterQuery["chapter"]>;
 
 export type ComicContextValue = {
-  comic: Comic;
-  chapters: Array<Chapter>;
-  pages: Array<Page>;
+  comic: Omit<ReaderChapter["comic"], "chapters">;
+  chapters: ReaderChapter["comic"]["chapters"];
+  pages: ReaderChapter["pages"];
   currentComicId: string | null;
   currentChapterId: string | null;
 };

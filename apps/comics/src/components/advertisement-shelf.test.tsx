@@ -3,10 +3,13 @@ import { getI18n } from "react-i18next";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 import { cleanup, render } from "vitest-browser-react/pure";
-
 import { imageDimensions } from "#/constants/common.ts";
 import { UiProvider } from "#/contexts/ui.tsx";
-import { advertisementsMock } from "#/mocks/advertisements.ts";
+import {
+  festivalAdvertisementMock,
+  homeAdvertisementsMock,
+  workshopAdvertisementMock,
+} from "#/mocks/advertisements.ts";
 import { AdvertisementsSection } from "#/sections/advertisements-section.tsx";
 import type {
   Advertisement,
@@ -16,13 +19,8 @@ import type {
 const createImage = (width: number, height: number) =>
   `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="#33658a"/></svg>`)}`;
 
-const advertisements = advertisementsMock.map((advertisement) => ({
-  ...advertisement,
-  imageUrl: createImage(1704, 426),
-}));
-
 const renderComponent = (
-  items: Array<Advertisement> = advertisements,
+  items: Array<Advertisement> = homeAdvertisementsMock,
   width = 1000,
 ) =>
   render(
@@ -103,11 +101,11 @@ describe("<AdvertisementShelf />", () => {
     const images = container.querySelectorAll("img");
     const links = container.querySelectorAll("a");
 
-    expect(images).toHaveLength(advertisements.length);
-    expect(links).toHaveLength(advertisements.length);
+    expect(images).toHaveLength(homeAdvertisementsMock.length);
+    expect(links).toHaveLength(homeAdvertisementsMock.length);
     await expect.element(page.getByRole("button")).not.toBeInTheDocument();
 
-    for (const [index, advertisement] of advertisements.entries()) {
+    for (const [index, advertisement] of homeAdvertisementsMock.entries()) {
       expect(images[index]).toHaveAttribute("src", advertisement.imageUrl);
       expect(links[index]).toHaveTextContent(advertisement.cta.label);
       expect(links[index]).toHaveAttribute("href", advertisement.cta.url);
@@ -128,7 +126,7 @@ describe("<AdvertisementShelf />", () => {
 
     await expect
       .element(getActiveSlide().getByRole("link"))
-      .toHaveAttribute("href", advertisements[1].cta.url);
+      .toHaveAttribute("href", workshopAdvertisementMock.cta.url);
     expect(slides[0].inert).toBe(true);
     expect(slides[1].inert).toBe(false);
   });
@@ -139,22 +137,24 @@ describe("<AdvertisementShelf />", () => {
     await dragImage("previous");
     await expect
       .element(getActiveSlide().getByRole("link"))
-      .toHaveAttribute("href", advertisements[1].cta.url);
+      .toHaveAttribute("href", workshopAdvertisementMock.cta.url);
 
     await dragImage("next");
     await expect
       .element(getActiveSlide().getByRole("link"))
-      .toHaveAttribute("href", advertisements[0].cta.url);
+      .toHaveAttribute("href", festivalAdvertisementMock.cta.url);
   });
 
   it("renders a single advertisement without navigation or autoplay", async () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"] });
     const timer = vi.spyOn(window, "setTimeout");
-    await renderComponent([advertisements[0]]);
+    await renderComponent([festivalAdvertisementMock]);
 
     await expect.element(page.getByRole("button")).not.toBeInTheDocument();
     await expect
-      .element(page.getByRole("link", { name: advertisements[0].cta.label }))
+      .element(
+        page.getByRole("link", { name: festivalAdvertisementMock.cta.label }),
+      )
       .toBeInTheDocument();
     expect(timer.mock.calls.some(([, delay]) => delay === 5000)).toBe(false);
   });
@@ -174,13 +174,13 @@ describe("<AdvertisementShelf />", () => {
     async (ctaPosition, horizontal, vertical) => {
       await renderComponent([
         {
-          ...advertisements[0],
-          cta: { ...advertisements[0].cta, position: ctaPosition },
+          ...festivalAdvertisementMock,
+          cta: { ...festivalAdvertisementMock.cta, position: ctaPosition },
         },
       ]);
       const slide = getActiveSlide().element().getBoundingClientRect();
       const cta = page
-        .getByRole("link", { name: advertisements[0].cta.label })
+        .getByRole("link", { name: festivalAdvertisementMock.cta.label })
         .element()
         .getBoundingClientRect();
 
@@ -203,11 +203,13 @@ describe("<AdvertisementShelf />", () => {
     async (ctaTone, backgroundColor, color, hoverColor) => {
       await renderComponent([
         {
-          ...advertisements[0],
-          cta: { ...advertisements[0].cta, tone: ctaTone },
+          ...festivalAdvertisementMock,
+          cta: { ...festivalAdvertisementMock.cta, tone: ctaTone },
         },
       ]);
-      const cta = page.getByRole("link", { name: advertisements[0].cta.label });
+      const cta = page.getByRole("link", {
+        name: festivalAdvertisementMock.cta.label,
+      });
 
       await expect.element(cta).toHaveStyle({ backgroundColor, color });
       await cta.hover();
@@ -223,7 +225,10 @@ describe("<AdvertisementShelf />", () => {
       await getI18n().changeLanguage(locale);
       const label = "Conheça o projeto";
       await renderComponent([
-        { ...advertisements[0], cta: { ...advertisements[0].cta, label } },
+        {
+          ...festivalAdvertisementMock,
+          cta: { ...festivalAdvertisementMock.cta, label },
+        },
       ]);
       await expect
         .element(page.getByRole("link", { name: label }))
@@ -247,26 +252,26 @@ describe("<AdvertisementShelf />", () => {
       await vi.advanceTimersByTimeAsync(4999);
       expect(getActiveSlide().getByRole("link").element()).toHaveAttribute(
         "href",
-        advertisements[0].cta.url,
+        festivalAdvertisementMock.cta.url,
       );
 
       await vi.advanceTimersByTimeAsync(1);
       expect(getActiveSlide().getByRole("link").element()).toHaveAttribute(
         "href",
-        advertisements[1].cta.url,
+        workshopAdvertisementMock.cta.url,
       );
 
       await vi.advanceTimersByTimeAsync(5000);
       expect(getActiveSlide().getByRole("link").element()).toHaveAttribute(
         "href",
-        advertisements[0].cta.url,
+        festivalAdvertisementMock.cta.url,
       );
     });
 
     it("stops after keyboard focus on the CTA, following plugin defaults", async () => {
       await renderComponent();
       const cta = page
-        .getByRole("link", { name: advertisements[0].cta.label })
+        .getByRole("link", { name: festivalAdvertisementMock.cta.label })
         .element() as HTMLElement;
       document.dispatchEvent(new KeyboardEvent("keydown", { code: "Tab" }));
       cta.focus();
@@ -276,7 +281,7 @@ describe("<AdvertisementShelf />", () => {
 
       expect(getActiveSlide().getByRole("link").element()).toHaveAttribute(
         "href",
-        advertisements[0].cta.url,
+        festivalAdvertisementMock.cta.url,
       );
     });
 
@@ -296,7 +301,7 @@ describe("<AdvertisementShelf />", () => {
 
       expect(getActiveSlide().getByRole("link").element()).toHaveAttribute(
         "href",
-        advertisements[0].cta.url,
+        festivalAdvertisementMock.cta.url,
       );
     });
 
@@ -319,7 +324,7 @@ describe("<AdvertisementShelf />", () => {
     it("contains oversized and differently proportioned images without overflow", async () => {
       await page.viewport(viewport, 800);
       await renderComponent(
-        advertisements.map((advertisement) => ({
+        homeAdvertisementsMock.map((advertisement) => ({
           ...advertisement,
           imageUrl: createImage(imageWidth, imageHeight),
         })),
@@ -330,7 +335,7 @@ describe("<AdvertisementShelf />", () => {
       await expect.poll(() => imageElement.naturalWidth).toBe(imageWidth);
       const bounds = imageElement.getBoundingClientRect();
       const cta = page
-        .getByRole("link", { name: advertisements[0].cta.label })
+        .getByRole("link", { name: festivalAdvertisementMock.cta.label })
         .element()
         .getBoundingClientRect();
 

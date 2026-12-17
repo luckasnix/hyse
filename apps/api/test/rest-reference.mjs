@@ -1,4 +1,9 @@
 import { createRequire } from "node:module";
+import {
+  chapters,
+  pages,
+  users,
+} from "../../comics/src/routes/api/-catalog.ts";
 
 // Only the Node test setup loads TanStack routes. No frontend server or port is required.
 const load = createRequire(import.meta.url);
@@ -68,8 +73,7 @@ export default async function setup({ provide }) {
     "credits",
   );
 
-  const { chaptersMock, pagesMock } = load("../../comics/src/mocks/comics.ts");
-  const chapterIds = chaptersMock.map((record) => record.id);
+  const chapterIds = chapters.map((record) => record.id);
   await byId(
     "chapters/$chapterId",
     "chapterId",
@@ -96,13 +100,12 @@ export default async function setup({ provide }) {
   await byId(
     "pages/$pageId",
     "pageId",
-    pagesMock.map((record) => record.id),
+    pages.map((record) => record.id),
     "page",
     page,
   );
 
-  const { usersMock } = load("../../comics/src/mocks/users.ts");
-  const userIds = usersMock.map((user) => user.profile.id);
+  const userIds = users.map((user) => user.profile.id);
   await byId(
     "users/$userId",
     "userId",

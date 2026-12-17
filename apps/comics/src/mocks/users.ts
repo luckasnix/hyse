@@ -1,74 +1,46 @@
+import type {
+  CreditItemFragment,
+  ProfileQuery,
+} from "#/graphql/generated/graphql.ts";
 import type { User } from "#/types/users.ts";
+import { userWorksMock } from "./works.ts";
 
-export const signedInUserMock: User = {
+type Reader = User & { profile: CreditItemFragment["user"] };
+
+export const defaultUserMock: Reader = {
   profile: {
-    id: "xhMmYL0qjhVK",
-    username: "luckasnix",
-    displayName: "Kasnix",
-    avatarUrl:
-      "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/users/luckasnix/av.webp",
-    coverUrl:
-      "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/users/luckasnix/co.webp",
+    id: "Y7kVx9nP2cBa",
+    username: "rowanvale",
+    avatarUrl: "https://cdn.example.com/users/rowanvale/avatar.webp",
     preferredLanguage: "en-US",
-    roles: [
-      "comics:owner",
-      "comics:writer",
-      "comics:letterer",
-      "comics:editor",
-    ],
-    socialLinks: {
-      x: "https://x.com/luckasnix",
-      instagram: "https://www.instagram.com/luckasnix",
-    },
   },
-  preferences: {
-    theme: "light",
-    readingAxis: "vertical",
-  },
+  preferences: { theme: "light", readingAxis: "vertical" },
 };
 
-export const usersMock: Array<User> = [
-  signedInUserMock,
-  {
-    profile: {
-      id: "40gHsx5wC4xV",
-      username: "johndoe",
-      displayName: "John Doe",
-      avatarUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/users/johndoe/av.webp",
-      coverUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/users/johndoe/co.webp",
-      preferredLanguage: "en-US",
-      roles: ["comics:writer"],
-      socialLinks: {
-        x: "https://x.com/johndoe",
-        instagram: null,
-      },
-    },
-    preferences: {
-      theme: "dark",
-      readingAxis: "vertical",
-    },
+export const brazilianUserMock: Reader = {
+  profile: {
+    id: "d3RT8aV9JqWm",
+    username: "linaprado",
+    avatarUrl: "https://cdn.example.com/users/linaprado/avatar.webp",
+    preferredLanguage: "pt-BR",
   },
-  {
-    profile: {
-      id: "sOXaMS9a6t8z",
-      username: "joaodasilva",
-      displayName: "João da Silva",
-      avatarUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/users/joaodasilva/av.webp",
-      coverUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/users/joaodasilva/co.webp",
-      preferredLanguage: "pt-BR",
-      roles: ["comics:penciller", "comics:letterer"],
-      socialLinks: {
-        x: null,
-        instagram: "https://www.instagram.com/joaodasilva",
-      },
-    },
-    preferences: {
-      theme: "system",
-      readingAxis: "horizontal",
-    },
-  },
-];
+  preferences: { theme: "system", readingAxis: "vertical" },
+};
+
+export const horizontalReaderMock: Reader = {
+  ...defaultUserMock,
+  preferences: { ...defaultUserMock.preferences, readingAxis: "horizontal" },
+};
+
+export const publicProfileMock: NonNullable<ProfileQuery["user"]>["profile"] = {
+  username: defaultUserMock.profile.username,
+  avatarUrl: defaultUserMock.profile.avatarUrl,
+  displayName: "Rowan Vale",
+  coverUrl: "https://cdn.example.com/users/rowanvale/cover.webp",
+  socialLinks: { x: null, instagram: "https://social.example.com/rowanvale" },
+};
+
+export const profileWithWorksMock: NonNullable<ProfileQuery["user"]> = {
+  profile: publicProfileMock,
+  works: userWorksMock,
+};

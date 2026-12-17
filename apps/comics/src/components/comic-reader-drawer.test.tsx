@@ -3,14 +3,11 @@ import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { cleanup, render } from "vitest-browser-react/pure";
-
 import { ComicProvider } from "#/contexts/comic.tsx";
-import {
-  chaptersMock,
-  comicsMock,
-  creditsWithUserMock,
-} from "#/mocks/comics.ts";
-import type { CreditWithUser } from "#/types/comics.ts";
+import type { CreditItemFragment } from "#/graphql/generated/graphql.ts";
+import { openingChapterMock, secondChapterMock } from "#/mocks/chapters.ts";
+import { chapterCreditsMock, writerCreditMock } from "#/mocks/credits.ts";
+import { defaultReaderMock } from "#/mocks/reader.ts";
 
 import {
   ComicReaderDrawer,
@@ -28,15 +25,12 @@ vi.mock("@tanstack/react-router", () => ({
 }));
 
 vi.mock("#/services/comics.ts", () => ({
-  getChapterCredits: vi.fn().mockResolvedValue(creditsWithUserMock),
+  getChapterCredits: vi.fn(),
 }));
 
 const { getChapterCredits } = await import("#/services/comics.ts");
 
 const getChapterCreditsMock = vi.mocked(getChapterCredits);
-
-const comic = comicsMock[1];
-const chapters = chaptersMock.filter((chapter) => chapter.comicId === comic.id);
 
 const onCloseSpy = vi.fn();
 
@@ -48,13 +42,13 @@ const defaultProps: ComicReaderDrawerProps = {
 const renderComponent = (
   overrides: Partial<ComicReaderDrawerProps> = {},
   {
-    currentChapterId = chapters[0].id,
-    chapterCredits = creditsWithUserMock,
+    currentChapterId = openingChapterMock.id,
+    chapterCredits = chapterCreditsMock,
     chapterCreditsError = null,
     keepChapterCreditsPending = false,
   }: {
     currentChapterId?: string | null;
-    chapterCredits?: Array<CreditWithUser>;
+    chapterCredits?: Array<CreditItemFragment>;
     chapterCreditsError?: Error | null;
     keepChapterCreditsPending?: boolean;
   } = {},
@@ -80,13 +74,7 @@ const renderComponent = (
 
   return render(
     <QueryClientProvider client={queryClient}>
-      <ComicProvider
-        comic={comic}
-        chapters={chapters}
-        pages={[]}
-        currentComicId={comic.id}
-        currentChapterId={currentChapterId}
-      >
+      <ComicProvider {...defaultReaderMock} currentChapterId={currentChapterId}>
         <ComicReaderDrawer {...defaultProps} {...overrides} />
       </ComicProvider>
     </QueryClientProvider>,
@@ -102,14 +90,18 @@ describe("<ComicReaderDrawer />", () => {
     await expect
       .element(page.getByRole("button", { name: "Close" }))
       .toBeInTheDocument();
-    await expect.element(page.getByText(comic.title)).toBeInTheDocument();
-    await expect.element(page.getByText(comic.synopsis)).toBeInTheDocument();
+    await expect
+      .element(page.getByText(defaultReaderMock.comic.title))
+      .toBeInTheDocument();
+    await expect
+      .element(page.getByText(defaultReaderMock.comic.synopsis))
+      .toBeInTheDocument();
   });
 
   it("renders the chapter list", async () => {
     await renderComponent();
 
-    for (const chapter of chapters) {
+    for (const chapter of defaultReaderMock.chapters) {
       await expect.element(page.getByText(chapter.title)).toBeInTheDocument();
     }
   });
@@ -128,7 +120,9 @@ describe("<ComicReaderDrawer />", () => {
     await renderComponent();
 
     await vi.waitFor(() => {
-      expect(getChapterCreditsMock).toHaveBeenCalledWith(chapters[0].id);
+      expect(getChapterCreditsMock).toHaveBeenCalledExactlyOnceWith({
+        data: { id: openingChapterMock.id },
+      });
     });
   });
 
@@ -186,7 +180,9 @@ describe("<ComicReaderDrawer />", () => {
 
     await user.click(page.getByRole("tab", { name: "Credits" }));
 
-    await expect.element(page.getByText("@johndoe")).toBeInTheDocument();
+    await expect
+      .element(page.getByText(`@${writerCreditMock.user.username}`))
+      .toBeInTheDocument();
     await expect.element(page.getByText("Writer")).toBeInTheDocument();
   });
 
@@ -195,11 +191,11 @@ describe("<ComicReaderDrawer />", () => {
 
     await renderComponent();
 
-    await user.click(page.getByText(chapters[1].title));
+    await user.click(page.getByText(secondChapterMock.title));
 
     expect(navigateSpy).toHaveBeenCalledWith({
       to: "/{-$locale}/chapters/$chapterId",
-      params: { locale: "en-US", chapterId: chapters[1].id },
+      params: { locale: "en-US", chapterId: secondChapterMock.id },
     });
   });
 
@@ -209,11 +205,11 @@ describe("<ComicReaderDrawer />", () => {
     await renderComponent();
 
     await user.click(page.getByRole("tab", { name: "Credits" }));
-    await user.click(page.getByText("@johndoe"));
+    await user.click(page.getByText(`@${writerCreditMock.user.username}`));
 
     expect(navigateSpy).toHaveBeenCalledWith({
       to: "/{-$locale}/users/$userId",
-      params: { locale: "en-US", userId: creditsWithUserMock[0].user.id },
+      params: { locale: "en-US", userId: writerCreditMock.user.id },
     });
   });
 });

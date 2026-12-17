@@ -1,0 +1,30 @@
+query ReadChapter($id: ID!) {
+  chapter(id: $id) {
+    id
+    comic {
+      id
+      title
+      synopsis
+      direction
+      orientation
+      chapters {
+        ...ChapterItem
+      }
+    }
+    pages {
+      id
+      imageUrl
+      imageWidth
+      imageHeight
+      backgroundTexture
+    }
+  }
+}
+
+query ChapterCredits($id: ID!) {
+  chapter(id: $id) {
+    credits {
+      ...CreditItem
+    }
+  }
+}

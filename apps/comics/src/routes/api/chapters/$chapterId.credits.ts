@@ -1,8 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-
-import { creditsMock } from "#/mocks/comics.ts";
-import { usersMock } from "#/mocks/users.ts";
-import type { CreditWithUser } from "#/types/comics.ts";
+import * as catalog from "../-catalog.ts";
 
 export const Route = createFileRoute("/api/chapters/$chapterId/credits")({
   server: {
@@ -10,10 +7,10 @@ export const Route = createFileRoute("/api/chapters/$chapterId/credits")({
       GET: async ({ params }) => {
         const { chapterId } = params;
 
-        const credits: Array<CreditWithUser> = creditsMock
+        const credits = catalog.credits
           .filter((currentCredit) => currentCredit.chapterId === chapterId)
           .map((currentCredit) => {
-            const user = usersMock.find(
+            const user = catalog.users.find(
               (currentUser) => currentUser.profile.id === currentCredit.userId,
             );
 

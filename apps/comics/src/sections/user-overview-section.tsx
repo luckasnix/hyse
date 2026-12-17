@@ -6,7 +6,7 @@ import { IconBrandInstagram, IconBrandX } from "@tabler/icons-react";
 import type { CSSProperties } from "react";
 
 import { imageDimensions } from "#/constants/common.ts";
-import type { UserSocialLinks } from "#/types/users.ts";
+import type { ProfileQuery } from "#/graphql/generated/graphql.ts";
 
 const containerStyle: SxProps<Theme> = {
   marginBottom: 5,
@@ -55,13 +55,9 @@ const socialLinkButtonStyle: SxProps<Theme> = {
   borderRadius: 1,
 };
 
-export type UserOverviewSectionProps = Readonly<{
-  username: string;
-  displayName: string | null;
-  avatarUrl: string | null;
-  coverUrl: string | null;
-  socialLinks: UserSocialLinks;
-}>;
+export type UserOverviewSectionProps = Readonly<
+  NonNullable<ProfileQuery["user"]>["profile"]
+>;
 
 export const UserOverviewSection = ({
   username,

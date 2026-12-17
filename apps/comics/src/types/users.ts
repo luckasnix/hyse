@@ -1,36 +1,9 @@
-/**
- * Uses BCP 47 language tags, the same locale identifier format used by the
- * Web platform.
- */
-export type SupportedLanguage = "en-US" | "pt-BR";
+import type { ComicRole, SupportedLanguage } from "@hyse/contracts/comics";
+import type { ProfileQuery } from "#/graphql/generated/graphql.ts";
 
-export type UserRoles =
-  | "comics:owner"
-  | "comics:writer"
-  | "comics:penciller"
-  | "comics:inker"
-  | "comics:colorist"
-  | "comics:letterer"
-  | "comics:cover-artist"
-  | "comics:translator"
-  | "comics:editor"
-  | "comics:publisher";
-
-export type UserSocialLinks = {
-  x: string | null;
-  instagram: string | null;
-};
-
-export type UserProfile = {
-  id: string;
-  username: string;
-  displayName: string | null;
-  avatarUrl: string | null;
-  coverUrl: string | null;
-  preferredLanguage: SupportedLanguage;
-  roles: UserRoles[];
-  socialLinks: UserSocialLinks;
-};
+export type { SupportedLanguage } from "@hyse/contracts/comics";
+export type UserRoles = ComicRole;
+export type ProfileWork = NonNullable<ProfileQuery["user"]>["works"][number];
 
 export type ThemePreference = "system" | "light" | "dark";
 
@@ -42,6 +15,6 @@ export type UserPreferences = {
 };
 
 export type User = {
-  profile: UserProfile;
+  profile: { preferredLanguage: SupportedLanguage };
   preferences: UserPreferences;
 };

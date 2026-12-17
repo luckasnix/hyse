@@ -8,11 +8,11 @@ import { useTranslation } from "react-i18next";
 
 import { ListState } from "#/components/list-state.tsx";
 import { roleLabelsFrom } from "#/constants/users.ts";
-import type { UserComicWork } from "#/types/comics.ts";
+import type { ProfileWork } from "#/types/users.ts";
 import { keyFromUserComicWork, rolesFromUserComicWork } from "#/utils/users.ts";
 
 export type UserWorkListProps = Readonly<{
-  works: Array<UserComicWork>;
+  works: Array<ProfileWork>;
   onWorkClick: (comicId: string) => void;
 }>;
 

@@ -3,20 +3,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageLayout } from "#/layouts/page-layout.tsx";
 import { UserOverviewSection } from "#/sections/user-overview-section.tsx";
 import { UserWorksSection } from "#/sections/user-works-section.tsx";
-import { getUser, getUserWorks } from "#/services/users.ts";
+import { getProfile } from "#/services/comics.ts";
 
 const UserRoute = () => {
-  const { user, works } = Route.useLoaderData();
+  const { profile, works } = Route.useLoaderData();
 
   return (
     <PageLayout>
-      <UserOverviewSection
-        username={user.profile.username}
-        displayName={user.profile.displayName}
-        avatarUrl={user.profile.avatarUrl}
-        coverUrl={user.profile.coverUrl}
-        socialLinks={user.profile.socialLinks}
-      />
+      <UserOverviewSection {...profile} />
       <UserWorksSection works={works} />
     </PageLayout>
   );
@@ -24,15 +18,9 @@ const UserRoute = () => {
 
 export const Route = createFileRoute("/{-$locale}/users/$userId")({
   component: UserRoute,
-  loader: async ({ params: { userId } }) => {
-    const [user, works] = await Promise.all([
-      getUser(userId),
-      getUserWorks(userId),
-    ]);
-
-    return {
-      user,
-      works,
-    };
-  },
+  loader: ({ context, params: { userId } }) =>
+    context.queryClient.query({
+      queryKey: ["profile", userId],
+      queryFn: () => getProfile({ data: { id: userId } }),
+    }),
 });

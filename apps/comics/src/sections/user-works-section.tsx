@@ -5,10 +5,10 @@ import { useNavigate, useParams } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
 import { UserWorkList } from "#/components/user-work-list.tsx";
-import type { UserComicWork } from "#/types/comics.ts";
+import type { ProfileWork } from "#/types/users.ts";
 
 export type UserWorksSectionProps = Readonly<{
-  works: Array<UserComicWork>;
+  works: Array<ProfileWork>;
 }>;
 
 const containerStyle: SxProps<Theme> = {

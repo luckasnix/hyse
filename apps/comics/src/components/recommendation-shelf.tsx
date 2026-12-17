@@ -10,13 +10,12 @@ import { Activity } from "react";
 import { useTranslation } from "react-i18next";
 
 import { RecommendationCard } from "#/components/recommendation-card.tsx";
+import type { HomeQuery } from "#/graphql/generated/graphql.ts";
 import { useCarouselNavigation } from "#/hooks/use-carousel-navigation.ts";
-import type { Comic } from "#/types/comics.ts";
 
-export type RecommendationShelfProps = Readonly<{
-  title: string;
-  comics: Array<Comic>;
-}>;
+export type RecommendationShelfProps = Readonly<
+  Omit<HomeQuery["recommendations"][number], "id">
+>;
 
 const containerStyle: SxProps<Theme> = {
   width: "100%",

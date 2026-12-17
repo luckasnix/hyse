@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-
-import { recommendationsMock } from "#/mocks/recommendations.ts";
+import * as catalog from "../-catalog.ts";
 
 export const Route = createFileRoute(
   "/api/recommendations/{-$recommendationId}",
@@ -11,7 +10,7 @@ export const Route = createFileRoute(
         const { recommendationId } = params;
 
         if (recommendationId) {
-          const recommendation = recommendationsMock.find(
+          const recommendation = catalog.recommendations.find(
             (currentRecommendation) =>
               currentRecommendation.id === recommendationId,
           );
@@ -26,7 +25,7 @@ export const Route = createFileRoute(
           return Response.json(recommendation);
         }
 
-        return Response.json(recommendationsMock);
+        return Response.json(catalog.recommendations);
       },
     },
   },

@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-
-import { comicsMock } from "#/mocks/comics.ts";
+import * as catalog from "../-catalog.ts";
 
 export const Route = createFileRoute("/api/comics/{-$comicId}")({
   server: {
@@ -9,10 +8,10 @@ export const Route = createFileRoute("/api/comics/{-$comicId}")({
         const { comicId } = params;
 
         if (!comicId) {
-          return Response.json(comicsMock);
+          return Response.json(catalog.comics);
         }
 
-        const comic = comicsMock.find(
+        const comic = catalog.comics.find(
           (currentComic) => currentComic.id === comicId,
         );
 

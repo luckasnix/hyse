@@ -11,10 +11,10 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { ListState } from "#/components/list-state.tsx";
-import type { Chapter } from "#/types/comics.ts";
+import type { ChapterItemFragment } from "#/graphql/generated/graphql.ts";
 
 export type ChapterListProps = Readonly<{
-  chapters: Array<Chapter>;
+  chapters: Array<ChapterItemFragment>;
   selectedChapterId: string | null;
   onChapterClick: (chapterId: string) => void;
 }>;

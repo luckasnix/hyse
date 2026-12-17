@@ -30,13 +30,14 @@ Run these commands from the repository root. Build, type-check, and test command
 | --- | --- |
 | `pn dev` or `pn dev:all` | Start all app development servers and watch their shared packages. |
 | `pn dev:api` | Start the API at [localhost:8787/comics/graphql](http://localhost:8787/comics/graphql). |
+| `pn dev:comics` | Start [Comics](http://localhost:3001), the API and the Hyse UI watcher together. |
 | `pn build` | Build the workspace packages. |
 | `pn type:check` | Check TypeScript types. |
 | `pn test` | Run the test suites. |
 | `pn test:coverage` | Run the tests with coverage. |
 | `pn check-ci` | Check formatting, lint, and import order across the workspace. |
 
-For deployment instructions, see the [workspace deployment guide](docs/deployment.md).
+Comics reads data from the private API through a Cloudflare Service Binding. Choose one development command per session to avoid running the same Worker twice. See the [Comics README](apps/comics/README.md) for GraphQL generation and testing, and the [workspace deployment guide](docs/deployment.md) for release order.
 
 ## 📄 License
 

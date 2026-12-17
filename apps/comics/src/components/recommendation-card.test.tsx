@@ -1,9 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { cleanup, render } from "vitest-browser-react/pure";
-
 import { UiProvider } from "#/contexts/ui.tsx";
-import { comicsMock } from "#/mocks/comics.ts";
+import { featuredComicMock } from "#/mocks/recommendations.ts";
 
 import {
   RecommendationCard,
@@ -27,10 +26,10 @@ vi.mock("#/utils/navigation.ts", () => ({
 }));
 
 const defaultProps: RecommendationCardProps = {
-  comicId: comicsMock[0].id,
-  title: comicsMock[0].title,
-  synopsis: comicsMock[0].synopsis,
-  imageUrl: comicsMock[0].thumbnailUrl,
+  comicId: featuredComicMock.id,
+  title: featuredComicMock.title,
+  synopsis: featuredComicMock.synopsis,
+  imageUrl: featuredComicMock.thumbnailUrl,
   onReadButtonClick: onReadButtonClickSpy,
 };
 

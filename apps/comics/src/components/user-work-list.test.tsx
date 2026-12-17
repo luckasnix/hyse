@@ -1,22 +1,14 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { cleanup, render } from "vitest-browser-react/pure";
-
-import { comicsMock } from "#/mocks/comics.ts";
-import type { UserComicWork } from "#/types/comics.ts";
+import {
+  multiRoleWorkMock,
+  pencillerWorkMock,
+  userWorksMock,
+  writerWorkMock,
+} from "#/mocks/works.ts";
 
 import { UserWorkList } from "./user-work-list.tsx";
-
-const works: Array<UserComicWork> = [
-  {
-    comic: comicsMock[0],
-    roles: ["comics:writer"],
-  },
-  {
-    comic: comicsMock[1],
-    roles: ["comics:penciller"],
-  },
-];
 
 const onWorkClickSpy = vi.fn();
 
@@ -33,33 +25,27 @@ describe("<UserWorkList />", () => {
   });
 
   it("renders the comic titles and role labels", async () => {
-    await render(<UserWorkList works={works} onWorkClick={onWorkClickSpy} />);
+    await render(
+      <UserWorkList works={userWorksMock} onWorkClick={onWorkClickSpy} />,
+    );
 
     await expect
-      .element(page.getByText(comicsMock[0].title))
+      .element(page.getByText(writerWorkMock.comic.title))
       .toBeInTheDocument();
     await expect.element(page.getByText("Writer")).toBeInTheDocument();
     await expect
-      .element(page.getByText(comicsMock[1].title))
+      .element(page.getByText(pencillerWorkMock.comic.title))
       .toBeInTheDocument();
     await expect.element(page.getByText("Penciller")).toBeInTheDocument();
   });
 
   it("renders combined role labels", async () => {
     await render(
-      <UserWorkList
-        works={[
-          {
-            comic: comicsMock[0],
-            roles: ["comics:writer", "comics:editor"],
-          },
-        ]}
-        onWorkClick={onWorkClickSpy}
-      />,
+      <UserWorkList works={[multiRoleWorkMock]} onWorkClick={onWorkClickSpy} />,
     );
 
     await expect
-      .element(page.getByText(comicsMock[0].title))
+      .element(page.getByText(multiRoleWorkMock.comic.title))
       .toBeInTheDocument();
     await expect.element(page.getByText("Writer, Editor")).toBeInTheDocument();
   });
@@ -67,26 +53,30 @@ describe("<UserWorkList />", () => {
   it("calls onWorkClick with the comic ID when a work is clicked", async () => {
     const user = userEvent.setup();
 
-    await render(<UserWorkList works={works} onWorkClick={onWorkClickSpy} />);
+    await render(
+      <UserWorkList works={userWorksMock} onWorkClick={onWorkClickSpy} />,
+    );
 
-    await user.click(page.getByText(comicsMock[0].title));
+    await user.click(page.getByText(writerWorkMock.comic.title));
 
-    expect(onWorkClickSpy).toHaveBeenCalledWith(comicsMock[0].id);
+    expect(onWorkClickSpy).toHaveBeenCalledWith(writerWorkMock.comic.id);
 
-    await user.click(page.getByText(comicsMock[1].title));
+    await user.click(page.getByText(pencillerWorkMock.comic.title));
 
-    expect(onWorkClickSpy).toHaveBeenCalledWith(comicsMock[1].id);
+    expect(onWorkClickSpy).toHaveBeenCalledWith(pencillerWorkMock.comic.id);
   });
 
   it("renders the comic thumbnail", async () => {
     await render(
-      <UserWorkList works={[works[0]]} onWorkClick={onWorkClickSpy} />,
+      <UserWorkList works={[writerWorkMock]} onWorkClick={onWorkClickSpy} />,
     );
 
     await expect
       .element(
-        page.getByRole("img", { name: `${comicsMock[0].title} thumbnail` }),
+        page.getByRole("img", {
+          name: `${writerWorkMock.comic.title} thumbnail`,
+        }),
       )
-      .toHaveAttribute("src", comicsMock[0].thumbnailUrl);
+      .toHaveAttribute("src", writerWorkMock.comic.thumbnailUrl);
   });
 });

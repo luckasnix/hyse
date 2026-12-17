@@ -14,12 +14,11 @@ import { useTranslation } from "react-i18next";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { cleanup, render } from "vitest-browser-react/pure";
-
 import { UserProvider } from "#/contexts/user.tsx";
 import { createI18n as originalCreateI18n } from "#/i18n/instance.ts";
-import { signedInUserMock } from "#/mocks/users.ts";
+import { brazilianUserMock, defaultUserMock } from "#/mocks/users.ts";
 import { NotFoundPage } from "#/pages/not-found-page.tsx";
-import type { SupportedLanguage, User } from "#/types/users.ts";
+import type { User } from "#/types/users.ts";
 
 import {
   LanguageBoundary,
@@ -90,11 +89,6 @@ const makeRouter = async (href: string) => {
   return router;
 };
 
-const userWithLanguage = (preferredLanguage: SupportedLanguage): User => ({
-  ...signedInUserMock,
-  profile: { ...signedInUserMock.profile, preferredLanguage },
-});
-
 beforeEach(() => {
   createI18nMock.mockImplementation(originalCreateI18n);
   vi.spyOn(window.navigator, "languages", "get").mockReturnValue(["pt-PT"]);
@@ -108,19 +102,35 @@ afterEach(async () => {
 
 describe("LanguageProvider", () => {
   it.each([
-    [null, "/comics/123?view=list#details", "pt-BR"],
-    [null, "/fr-FR/comics/123?view=list#details", "pt-BR"],
-    [null, "/en-US/comics/123?view=list#details", "en-US"],
-    ["pt-BR", "/en-US/comics/123?view=list#details", "pt-BR"],
-    ["en-US", "/pt-BR/comics/123?view=list#details", "en-US"],
+    { user: null, href: "/comics/123?view=list#details", expected: "pt-BR" },
+    {
+      user: null,
+      href: "/fr-FR/comics/123?view=list#details",
+      expected: "pt-BR",
+    },
+    {
+      user: null,
+      href: "/en-US/comics/123?view=list#details",
+      expected: "en-US",
+    },
+    {
+      user: brazilianUserMock,
+      href: "/en-US/comics/123?view=list#details",
+      expected: "pt-BR",
+    },
+    {
+      user: defaultUserMock,
+      href: "/pt-BR/comics/123?view=list#details",
+      expected: "en-US",
+    },
   ] as const)(
-    "resolves user %s at %s to %s",
-    async (preference, href, expected) => {
+    "resolves the language at $href to $expected",
+    async ({ user, href, expected }) => {
       const router = await makeRouter(href);
       const replace = vi.spyOn(router.history, "replace");
       await render(
         <StrictMode>
-          <UserProvider user={preference ? userWithLanguage(preference) : null}>
+          <UserProvider user={user}>
             <RouterProvider router={router} />
           </UserProvider>
         </StrictMode>,
@@ -194,7 +204,7 @@ describe("LanguageProvider", () => {
       .element(page.getByRole("heading", { name: "Sign In" }))
       .toBeInTheDocument();
 
-    await rerender(tree(userWithLanguage("pt-BR")));
+    await rerender(tree(brazilianUserMock));
 
     await expect
       .element(page.getByRole("heading", { name: "Entrar" }))
@@ -202,7 +212,7 @@ describe("LanguageProvider", () => {
 
     expect(router.state.location.pathname).toBe("/pt-BR/sign-in");
 
-    await rerender(tree(userWithLanguage("en-US")));
+    await rerender(tree(defaultUserMock));
 
     await expect
       .element(page.getByRole("heading", { name: "Sign In" }))
@@ -248,7 +258,7 @@ describe("LanguageProvider", () => {
 
     expect(finishDetection).toBeDefined();
 
-    await rerender(tree(userWithLanguage("en-US")));
+    await rerender(tree(defaultUserMock));
 
     await expect
       .element(page.getByRole("heading", { name: "Sign In" }))
@@ -361,7 +371,7 @@ describe("LanguageProvider", () => {
       }
       const container = document.createElement("div");
       container.innerHTML = html;
-      document.body.append(container);
+      document.body.appendChild(container);
       const onRecoverableError = vi.fn();
       const root = hydrateRoot(container, tree, { onRecoverableError });
       await vi.waitFor(() =>
