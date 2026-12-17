@@ -14,9 +14,9 @@ Vite generates `dist/server`, `dist/client`, and `.wrangler/deploy/config.json` 
 
 Run `pn codegen:check`, `pn type:check`, `pn test:coverage` and `pn deploy:check` before publication. GraphQL generation uses the local schema. Wrangler generates the separate binding types during the type check.
 
-Follow the [preview instructions](../README.md#-production-preview), then run `pn test:smoke` in a second terminal. Both development and preview scripts use Node's `--env-file` to load [workers.env](../../../workers.env). This sets `CLOUDFLARE_DEV_REGISTRY_PATH` to the workspace's `.wrangler/registry` so [Vite and Wrangler can discover each other](https://developers.cloudflare.com/workers/local-development/multi-workers/). Keep secrets out of this tracked file. If requests fail, confirm that both Workers are running through the package scripts on ports 3001 and 8787.
+Follow the [preview instructions](../README.md#-production-preview), then run `pn test:smoke` in a second terminal. The smoke test waits for the binding before checking the rendered pages.
 
-If a Worker was forcibly stopped, Miniflare can reserve its name for up to 90 seconds. Leave both processes running and retry after that interval. The smoke test waits for the binding before checking the rendered pages.
+Unless you set `CLOUDFLARE_DEV_REGISTRY_PATH`, the [workspace launcher](../../../scripts/workers.mjs) creates a temporary registry for each run of `pn dev`, `pn dev:comics` or `pn preview:comics`. This lets [Vite and Wrangler discover each other](https://developers.cloudflare.com/workers/local-development/multi-workers/) even after an interrupted session. If requests fail, check that ports 3001 and 8787 are free before restarting both Workers together.
 
 ## Release checks
 

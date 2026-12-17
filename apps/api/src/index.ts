@@ -4,7 +4,7 @@ import { catalog } from "./modules/comics/mocks/catalog.ts";
 
 const comics = createComicsApi(createMockRepository(catalog));
 
-export default {
+const worker = {
   fetch(request) {
     if (new URL(request.url).pathname === comicsEndpoint) {
       return comics.fetch(request);
@@ -12,3 +12,5 @@ export default {
     return new Response("Not found", { status: 404 });
   },
 } satisfies ExportedHandler;
+
+export default worker;

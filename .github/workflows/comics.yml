@@ -12,7 +12,7 @@ on:
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
-      - 'workers.env'
+      - 'scripts/workers.mjs'
       - '.nvmrc'
       - '.gitignore'
       - '.github/workflows/comics.yml'
@@ -48,7 +48,7 @@ jobs:
         run: |
           if git diff --quiet "$BASE_SHA" HEAD -- \
             apps/comics apps/api packages package.json pnpm-lock.yaml \
-            pnpm-workspace.yaml workers.env .nvmrc .gitignore .github/workflows/comics.yml \
+            pnpm-workspace.yaml scripts/workers.mjs .nvmrc .gitignore .github/workflows/comics.yml \
             .husky .vscode biome.json
           then
             echo 'skip=true' >> "$GITHUB_OUTPUT"
@@ -80,7 +80,7 @@ jobs:
         if: steps.paths.outputs.skip != 'true'
         run: |
           shopt -s nullglob
-          pn exec biome ci .vscode biome.json package.json apps/comics packages/*/
+          pn exec biome ci .vscode biome.json package.json scripts apps/comics packages/*/
       - name: Test
         if: steps.paths.outputs.skip != 'true'
         run: pn --filter hyse-comics-web... --fail-if-no-match run test:coverage
@@ -90,7 +90,7 @@ jobs:
       - name: Check SSR and browser navigation with both Workers
         if: steps.paths.outputs.skip != 'true'
         run: |
-          pn --filter hyse-api --filter hyse-comics-web --parallel run preview &
+          pn preview:comics &
           preview_pid=$!
           trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
           pn -C apps/comics run test:smoke

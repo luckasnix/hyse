@@ -1,6 +1,6 @@
 import type { CodegenConfig } from "@graphql-codegen/cli";
 
-export default {
+const codegenConfig = {
   schema: "../api/src/modules/comics/schema.graphql",
   documents: "src/graphql/*.graphql",
   generates: {
@@ -26,3 +26,5 @@ export default {
     },
   },
 } satisfies CodegenConfig;
+
+export default codegenConfig;

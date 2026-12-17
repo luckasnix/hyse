@@ -6,8 +6,9 @@
   "scripts": {
     "dev": "pn run dev:all",
     "dev:api": "pn -C apps/api run dev",
-    "dev:comics": "pn --filter hyse-comics-web... --filter hyse-api --parallel run dev",
-    "dev:all": "pn --filter \"{./apps/*}...\" --parallel run dev",
+    "dev:comics": "node scripts/workers.mjs --filter hyse-comics-web... --filter hyse-api --parallel run dev",
+    "dev:all": "node scripts/workers.mjs --filter \"{./apps/*}...\" --parallel run dev",
+    "preview:comics": "node scripts/workers.mjs --filter hyse-api --filter hyse-comics-web --parallel run preview",
     "build": "pn -r run build",
     "type:check": "pn -r run type:check",
     "format:check": "biome format",

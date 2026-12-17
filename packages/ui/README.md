@@ -14,7 +14,7 @@ Browse the [API reference](docs/api.md) for available exports and usage examples
 
 The public API lives in `src/index.ts`. When adding a hook or component, export it and its public types from that entry point. Add its reference page under `docs/hooks/` or `docs/components/` and link it from the API reference. React is a peer dependency supplied by the consuming app.
 
-From the repository root, `pn dev:comics` starts the Comics dev server and watches the library for changes. To work on the library by itself, use the following commands.
+From the repository root, `pn dev:comics` starts Comics, the API and the Hyse UI watcher. To work on the library by itself, use the following commands.
 
 | Command | Purpose |
 | --- | --- |
@@ -26,14 +26,12 @@ The `prepare` script runs the initial build during workspace installation. The g
 
 ## 🧪 Testing
 
-The hook tests run in Chromium with Vitest and Playwright. From the repository root, install Chromium once and run the suite.
+The hook tests run in Chromium with Vitest and Playwright. From `packages/ui`, install Chromium once with `pn exec playwright install chromium` and run the following commands.
 
-```bash
-pn --filter @hyse/ui-web exec playwright install chromium
-pn --filter @hyse/ui-web run test
-```
-
-Use `pn --filter @hyse/ui-web run test:coverage` to generate the coverage report.
+| Command            | Purpose                     |
+| ------------------ | --------------------------- |
+| `pn test`          | Run the test suite once.    |
+| `pn test:coverage` | Generate a coverage report. |
 
 ## 📄 License
 

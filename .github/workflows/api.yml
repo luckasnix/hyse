@@ -15,7 +15,7 @@ on:
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
-      - 'workers.env'
+      - 'scripts/workers.mjs'
       - '.nvmrc'
       - '.gitignore'
       - '.github/workflows/api.yml'
@@ -52,7 +52,7 @@ jobs:
           if git diff --quiet "$BASE_SHA" HEAD -- \
             apps/api apps/comics/package.json apps/comics/src/graphql \
             apps/comics/src/routes/api apps/comics/src/types packages \
-            package.json pnpm-lock.yaml pnpm-workspace.yaml workers.env .nvmrc .gitignore \
+            package.json pnpm-lock.yaml pnpm-workspace.yaml scripts/workers.mjs .nvmrc .gitignore \
             .github/workflows/api.yml .husky .vscode biome.json
           then
             echo 'skip=true' >> "$GITHUB_OUTPUT"

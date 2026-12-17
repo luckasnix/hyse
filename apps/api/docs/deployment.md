@@ -36,7 +36,7 @@ pn exec wrangler whoami
 pn run deploy
 ```
 
-The [Comics configuration](../../comics/wrangler.jsonc) declares the binding below. Both projects set the same [local Worker registry](https://developers.cloudflare.com/cf/environment-variables/) in their development and preview scripts. Run `pn dev:comics` from the workspace root to start both Workers, or leave the API preview running while starting the built Comics preview.
+The [Comics configuration](../../comics/wrangler.jsonc) declares the binding below. Run `pn dev:comics` or, after building Comics, `pn preview:comics` from the repository root. The [workspace launcher](../../../scripts/workers.mjs) gives both Workers the same temporary [local Worker registry](https://developers.cloudflare.com/cf/environment-variables/).
 
 ```json
 {

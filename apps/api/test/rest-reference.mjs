@@ -17,7 +17,7 @@ const get = async (path, params = {}) => {
   return response.json();
 };
 
-export default async function setup({ provide }) {
+const setup = async ({ provide }) => {
   const comic =
     "id structure orientation direction genres contentWarnings title synopsis thumbnailUrl coverUrl";
   const chapter = "id comicId title synopsis";
@@ -150,4 +150,6 @@ export default async function setup({ provide }) {
     ad,
   );
   provide("rest", cases);
-}
+};
+
+export default setup;

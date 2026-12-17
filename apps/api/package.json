@@ -5,8 +5,8 @@
   "license": "SEE LICENSE IN ../../LICENSE.md",
   "type": "module",
   "scripts": {
-    "dev": "node --env-file=../../workers.env node_modules/wrangler/bin/wrangler.js dev --port 8787",
-    "preview": "node --env-file=../../workers.env node_modules/wrangler/bin/wrangler.js dev --local --port 8787",
+    "dev": "wrangler dev --port 8787",
+    "preview": "wrangler dev --local --port 8787",
     "build": "wrangler deploy --dry-run --outdir dist",
     "deploy": "pn run codegen:check && pn run type:check && wrangler deploy",
     "deploy:check": "pn run build",

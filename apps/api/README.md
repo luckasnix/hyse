@@ -1,6 +1,6 @@
 # Hyse API
 
-Hyse API is a private GraphQL service for Hyse apps. It runs in the local Cloudflare Workers runtime while its first deployment is pending. The [API workflow](../../.github/workflows/api.yml) validates changes to the API, the Comics data and shared tooling.
+Hyse API is a private GraphQL service for Hyse apps. It serves the [Comics catalog](src/modules/comics/mocks/catalog.ts) from memory on Cloudflare Workers. The [API workflow](../../.github/workflows/api.yml) validates the API, the Comics data and shared tooling.
 
 ## 🛠️ Stack
 
@@ -12,32 +12,37 @@ Hyse API is a private GraphQL service for Hyse apps. It runs in the local Cloudf
 
 ## 🚀 Getting started
 
-Follow the [workspace setup instructions](../../README.md#-getting-started) to install dependencies. From the repository root, start the API.
+Install dependencies using the [workspace setup instructions](../../README.md#-getting-started). To start the API alone, run this command from the repository root.
 
 ```bash
 pn dev:api
 ```
 
-Open [GraphiQL](http://localhost:8787/comics/graphql) and try the [chapter query](docs/comics.md#read-a-chapter). To run the web app, API and Hyse UI together, use `pn dev:comics` instead. The web Worker calls the private API through `HYSE_API`. The REST routes remain available for parity tests.
+Open [GraphiQL](http://localhost:8787/comics/graphql) and try the [chapter query](docs/comics.md#read-a-chapter). To include [Comics](../comics/README.md) and the Hyse UI watcher, use `pn dev` from the repository root. Inside `apps/api`, `pn dev` starts only the API.
 
-To start the API from `apps/api`, run `pn dev`. Run the testing and preview commands below from that directory.
+## 🔌 GraphQL
+
+The Comics Worker calls `/comics/graphql` through the `HYSE_API` service binding. See the [Comics module guide](docs/comics.md#maintaining-the-contract) for the schema, resolvers and mock data. After editing the schema, run these commands from `apps/api` and commit the generated types with the schema.
+
+```bash
+pn codegen
+pn codegen:check
+pn type:check
+```
 
 ## 🧪 Testing
 
-The [test setup](test/rest-reference.mjs) calls the 14 Comics REST operations in Node.js for all mock IDs. Vitest sends equivalent GraphQL queries to the Worker and compares complete responses, including order and nullable fields. Neither server needs to be running.
+Run these commands from `apps/api`. The [test setup](test/rest-reference.mjs) calls the 14 [legacy REST operations](../comics/src/routes/api/) in Node.js for all mock IDs. Vitest sends equivalent GraphQL queries to the Worker and compares complete responses, including order and nullable fields. Neither server needs to be running.
 
-| Command            | Purpose                             |
-| ------------------ | ----------------------------------- |
-| `pn test`          | Run the test suite once.            |
-| `pn test:watch`    | Rerun tests as files change.        |
-| `pn test:coverage` | Generate a coverage report.         |
-| `pn codegen:check` | Check the generated resolver types. |
-
-See the [Comics module guide](docs/comics.md#maintaining-the-contract) for instructions on regenerating the types and maintaining the [in-memory catalog](src/modules/comics/mocks/catalog.ts).
+| Command            | Purpose                      |
+| ------------------ | ---------------------------- |
+| `pn test`          | Run the test suite once.     |
+| `pn test:watch`    | Rerun tests as files change. |
+| `pn test:coverage` | Generate a coverage report.  |
 
 ## 📦 Production preview
 
-Build the Worker with a deployment dry run, then start a local preview using the same Wrangler configuration.
+From `apps/api`, build the Worker with a deployment dry run, then start a local preview using the same Wrangler configuration.
 
 ```bash
 pn build

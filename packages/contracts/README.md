@@ -4,7 +4,7 @@ Hyse Contracts provides shared values and TypeScript types for Hyse apps. Each p
 
 ## 🚀 Getting started
 
-Follow the [workspace setup instructions](../../README.md#-getting-started). Add `"@hyse/contracts": "workspace:*"` to the consuming project's dependencies and run `pn install` from the workspace root.
+Follow the [workspace setup instructions](../../README.md#-getting-started) to install dependencies. Add `"@hyse/contracts": "workspace:*"` to the consuming project's dependencies and run `pn install` from the repository root.
 
 Import the product directly. For example, [Hyse API](../../apps/api/README.md) uses the [Comics contract](src/comics.ts) for custom GraphQL scalars.
 

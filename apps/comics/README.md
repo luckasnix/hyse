@@ -1,6 +1,6 @@
 # Hyse Comics
 
-Hyse Comics is an experimental comic reader. It runs in the local Cloudflare Workers runtime while its first deployment is pending. The [Comics workflow](../../.github/workflows/comics.yml) validates changes to the app and shared tooling.
+Hyse Comics is an experimental comic reader. Its Cloudflare Worker renders pages and loads data from the [private Hyse API](../api/README.md). The [Comics workflow](../../.github/workflows/comics.yml) validates the app, its integration with the API and shared tooling.
 
 ![Hyse Comics logo](public/logo.svg)
 
@@ -17,15 +17,15 @@ Hyse Comics is an experimental comic reader. It runs in the local Cloudflare Wor
 
 ## 🚀 Getting started
 
-Follow the [workspace setup instructions](../../README.md#-getting-started) to install dependencies. From the repository root, start Comics, the API and the [Hyse UI](../../packages/ui/README.md) watcher.
+Install dependencies using the [workspace setup instructions](../../README.md#-getting-started). From the repository root, start Comics, the API and the [Hyse UI](../../packages/ui/README.md) watcher.
 
 ```bash
-pn dev:comics
+pn dev
 ```
 
-Open [Comics](http://localhost:3001) or inspect the schema in [local GraphiQL](http://localhost:8787/comics/graphql). The workspace command `pn dev` also starts these services once. To run the servers separately, start `pn dev:api` at the root and `pn dev` in `apps/comics`.
+Open [Comics](http://localhost:3001) or inspect the schema in [GraphiQL](http://localhost:8787/comics/graphql). Use `pn dev:comics` to limit development to Comics and its dependencies. Inside `apps/comics`, `pn dev` starts only the web app and requires a separate `pn dev:api` at the root.
 
-## GraphQL data loading
+## 🔌 GraphQL
 
 The [server functions](src/services/comics.ts) validate IDs and send fixed [operations](src/graphql/) through the [Worker binding](src/graphql/client.server.ts). Each route loader requests one operation. The home page tolerates unavailable advertisements, and comic details tolerate unavailable credits. The reader requests chapter credits separately when the drawer opens. The [router](src/router.tsx) creates a QueryClient per request and hydrates it in the browser. Public records stay fresh for one minute across locale changes and repeat visits.
 
@@ -41,8 +41,6 @@ Commit the [generated files](src/graphql/generated/) with the source changes. Th
 
 The web UI always loads data from the API, including in development. The [legacy REST routes](src/routes/api/) keep a [frozen catalog](src/routes/api/-catalog.ts) for [parity checks](../api/docs/comics.md#maintaining-the-contract).
 
-Keep reusable test data in [src/mocks](src/mocks/), grouped by domain. Name each mock for the scenario it represents, such as `defaultUserMock`, `brazilianUserMock` or `texturedPageMock`. Use fictional identities, stable IDs and example URLs. Use the generated operation and fragment types for GraphQL data. Browser smoke tests exercise the running Workers with the API catalog.
-
 ## 🧪 Testing
 
 Run these commands from `apps/comics`. Browser-independent tests run in Node.js. Vitest Browser Mode uses Playwright to run component and user-interaction tests in Chromium. Install Chromium once after installing the project dependencies.
@@ -56,7 +54,13 @@ pn exec playwright install chromium
 | `pn test` | Run the test suite once. |
 | `pn test:watch` | Rerun tests as files change. |
 | `pn test:coverage` | Generate a coverage report. |
-| `pn test:smoke` | Check SSR, navigation and request counts against both running Workers. |
+| `pn test:smoke` | Check server rendering, 404s, navigation and request counts against both running Workers. |
+
+Vitest uses [test/workers.ts](test/workers.ts) to replace `cloudflare:workers` with a mock of `HYSE_API.fetch` for the [server function tests](src/services/comics.test.ts). These tests run without either server.
+
+The [navigation smoke test](test/navigation.mjs) runs separately against the API's in-memory catalog. Keep `pn dev` or `pn preview:comics` running at the repository root and run `pn test:smoke` in a second terminal from `apps/comics`.
+
+Keep reusable test data in [src/mocks](src/mocks/), grouped by domain. Name each mock for the scenario it represents, such as `defaultUserMock`, `brazilianUserMock` or `texturedPageMock`. Use fictional identities, stable IDs and example URLs. Use the generated operation and fragment types for GraphQL data.
 
 ## 📦 Production preview
 
@@ -64,7 +68,7 @@ From the repository root, build the web Worker and its assets, then preview it a
 
 ```bash
 pn --filter hyse-comics-web... run build
-pn --filter hyse-api --filter hyse-comics-web --parallel run preview
+pn preview:comics
 ```
 
 For Worker configuration, publishing instructions, custom domains, and release checks, see the [Comics deployment guide](docs/deployment.md).

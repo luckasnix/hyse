@@ -1,6 +1,6 @@
 import { defineConfig } from "tsdown";
 
-export default defineConfig({
+const tsdownConfig = defineConfig({
   entry: { index: "src/index.ts" },
   format: "esm",
   platform: "neutral",
@@ -9,3 +9,5 @@ export default defineConfig({
   fixedExtension: false,
   unbundle: true,
 });
+
+export default tsdownConfig;

@@ -22,7 +22,7 @@ pn deploy:check
 The dry run builds the Worker and validates its deployment bundle locally. To preview Comics with its private API, run both previews from the repository root after building Comics.
 
 ```bash
-pn --filter hyse-api --filter hyse-comics-web --parallel run preview
+pn preview:comics
 ```
 
 ## Publish an application

@@ -1,6 +1,6 @@
 # Hyse Web
 
-This monorepo contains Hyse's web applications and shared packages. Each app lives under [`apps/`](apps/) and has its own README and deployment configuration. A pnpm workspace manages dependencies and shared development tools.
+Hyse Web is a pnpm workspace for Hyse's [applications](apps/), private API and [shared packages](packages/).
 
 ## 🗂️ Projects
 
@@ -22,23 +22,36 @@ cd hyse-web
 pn install --frozen-lockfile
 ```
 
+Run `pn dev` from the repository root. Open [Comics](http://localhost:3001) or try a [chapter query](apps/api/docs/comics.md#read-a-chapter) in [GraphiQL](http://localhost:8787/comics/graphql). The API serves an [in-memory catalog](apps/api/src/modules/comics/mocks/catalog.ts). Local development requires no database, credentials or environment files.
+
+The browser talks to Comics. The Comics Worker sends GraphQL requests to the API through the `HYSE_API` service binding. By default, the [workspace launcher](scripts/workers.mjs) gives both Workers a fresh, shared registry on each run.
+
 ## ⌨️ Commands
 
-Run these commands from the repository root. Build, type-check, and test commands run in each workspace package that defines the corresponding script. To run a single app, follow its README.
+Run these commands from the repository root. Choose one development command per session to avoid starting the same Worker twice.
 
 | Command | Purpose |
 | --- | --- |
-| `pn dev` or `pn dev:all` | Start all app development servers and watch their shared packages. |
+| `pn dev` or `pn dev:all` | Start all development servers and watch shared packages. Currently this starts Comics, the API and the Hyse UI watcher. |
 | `pn dev:api` | Start the API at [localhost:8787/comics/graphql](http://localhost:8787/comics/graphql). |
-| `pn dev:comics` | Start [Comics](http://localhost:3001), the API and the Hyse UI watcher together. |
+| `pn dev:comics` | Start only the services and packages needed for Comics. |
 | `pn build` | Build the workspace packages. |
+| `pn preview:comics` | Preview the built Comics app with the local API. |
 | `pn type:check` | Check TypeScript types. |
-| `pn test` | Run the test suites. |
-| `pn test:coverage` | Run the tests with coverage. |
 | `pn check-ci` | Check formatting, lint, and import order across the workspace. |
 
-Comics reads data from the private API through a Cloudflare Service Binding. Choose one development command per session to avoid running the same Worker twice. See the [Comics README](apps/comics/README.md) for GraphQL generation and testing, and the [workspace deployment guide](docs/deployment.md) for release order.
+See the [Comics README](apps/comics/README.md) for GraphQL generation and the [workspace deployment guide](docs/deployment.md) for release order.
+
+## 🧪 Testing
+
+Install Chromium once with `pn -C apps/comics exec playwright install chromium`. Run the following commands from the repository root.
+
+| Command | Purpose |
+| --- | --- |
+| `pn test` | Run the API, Comics and Hyse UI test suites. |
+| `pn test:coverage` | Run the suites with coverage. |
+| `pn -C apps/comics test:smoke` | Check server rendering and browser navigation in a second terminal while `pn dev` or `pn preview:comics` is running. |
 
 ## 📄 License
 
-The software in this monorepo is licensed under the [PolyForm Shield License 1.0.0](LICENSE.md).
+Licensed under the [PolyForm Shield License 1.0.0](LICENSE.md).

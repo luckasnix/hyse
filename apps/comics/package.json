@@ -8,8 +8,8 @@
     "#/*": "./src/*"
   },
   "scripts": {
-    "dev": "node --env-file=../../workers.env node_modules/vite/bin/vite.js dev",
-    "preview": "node --env-file=../../workers.env node_modules/vite/bin/vite.js preview",
+    "dev": "vite dev",
+    "preview": "vite preview",
     "build": "vite build",
     "deploy": "pn run codegen:check && pn run type:check && pn run build && wrangler deploy",
     "deploy:check": "pn run build && wrangler deploy --dry-run",
