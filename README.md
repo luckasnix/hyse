@@ -1,14 +1,14 @@
-# Hyse Web
+# Hyse
 
-Hyse Web is a pnpm workspace for Hyse's [applications](apps/), private API and [shared packages](packages/).
+The Hyse monorepo uses a single pnpm workspace for its [applications](apps/), [private API](apps/api/) and [shared packages](packages/).
 
 ## 🗂️ Projects
 
 | Project | Description |
 | --- | --- |
 | [Hyse API](apps/api/README.md) | Private GraphQL Worker with a read-only Comics module. |
-| [Hyse Comics](apps/comics/README.md) | Experimental comic reader. |
-| [Hyse Novels](apps/novels/README.md) | Novel reader. Only public assets are available so far. |
+| [Hyse Comics](apps/comics/README.md) | Web reader for comics. |
+| [Hyse Novels](apps/novels/README.md) | Planned web reader for novels. Only public assets are available so far. |
 | [Hyse UI](packages/ui/README.md) | Private React UI library for workspace apps (`@hyse/ui-web`). |
 | [Hyse Contracts](packages/contracts/README.md) | Shared API values and TypeScript types, organized by product (`@hyse/contracts`). |
 
@@ -17,8 +17,8 @@ Hyse Web is a pnpm workspace for Hyse's [applications](apps/), private API and [
 Install the Node.js version in [`.nvmrc`](.nvmrc) and the pnpm version specified by `packageManager` in [`package.json`](package.json). The workspace uses `pn` as shorthand for pnpm.
 
 ```bash
-git clone https://github.com/luckasnix/hyse-web.git
-cd hyse-web
+git clone https://github.com/luckasnix/hyse.git
+cd hyse
 pn install --frozen-lockfile
 ```
 

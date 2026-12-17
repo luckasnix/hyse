@@ -1,6 +1,6 @@
 # Hyse Comics
 
-Hyse Comics is an experimental comic reader. Its Cloudflare Worker renders pages and loads data from the [private Hyse API](../api/README.md). The [Comics workflow](../../.github/workflows/comics.yml) validates the app, its integration with the API and shared tooling.
+Hyse Comics is a web app for reading comics. Its Cloudflare Worker renders pages and loads data from the [private Hyse API](../api/README.md). The [Comics workflow](../../.github/workflows/comics.yml) validates the app, its integration with the API and shared tooling.
 
 ![Hyse Comics logo](public/logo.svg)
 

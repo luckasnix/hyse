@@ -33,7 +33,7 @@ After the first deployment, the Worker can use a [Cloudflare Custom Domain](http
 
 ## Data, bindings, and secrets
 
-The prototype serves mock data and requires no D1, KV, R2, or production secrets. Sign-in and sign-up are UI placeholders.
+Hyse Comics loads mock data from the private API and requires no D1, KV, R2, or production secrets. Sign-in and sign-up are UI placeholders.
 
 After changing bindings in [`wrangler.jsonc`](../wrangler.jsonc), regenerate their TypeScript definitions with `pn cf-typegen`.
 
