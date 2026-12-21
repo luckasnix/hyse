@@ -8,9 +8,28 @@ The Hyse monorepo uses a single pnpm workspace for its [applications](apps/), [p
 | --- | --- |
 | [Hyse API](apps/api/README.md) | Private GraphQL Worker with a read-only Comics module. |
 | [Hyse Comics](apps/comics/README.md) | Web reader for comics. |
-| [Hyse Novels](apps/novels/README.md) | Planned web reader for novels. Only public assets are available so far. |
+| [Hyse Novels](apps/novels/README.md) | Web reader for novels. |
 | [Hyse UI](packages/ui/README.md) | Private React UI library for workspace apps (`@hyse/ui-web`). |
 | [Hyse Contracts](packages/contracts/README.md) | Shared API values and TypeScript types, organized by product (`@hyse/contracts`). |
+
+```mermaid
+flowchart LR
+    subgraph Apps["Applications"]
+        Comics["Hyse Comics"]
+        Novels["Hyse Novels"]
+    end
+
+    subgraph Packages["Shared packages"]
+        UI["Hyse UI"]
+        Contracts["Hyse Contracts"]
+    end
+
+    Comics -->|queries| API["Hyse API"]
+    Novels -->|queries| API
+    Apps -.->|import| UI
+    Apps -.->|import| Contracts
+    API -.->|imports| Contracts
+```
 
 ## 🚀 Getting started
 
