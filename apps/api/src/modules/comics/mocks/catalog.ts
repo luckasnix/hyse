@@ -12,10 +12,8 @@ export const catalog: Catalog = {
       title: "Metaverse Cavalry",
       synopsis:
         "In a vast medieval world set within the Metaverse, a young warrior is summoned to face a looming threat that corrupts the very fabric of this digital reality: a powerful demon bent on destruction.",
-      thumbnailUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/metaverse-cavalry/th.webp",
-      coverUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/metaverse-cavalry/cv.webp",
+      thumbnailUrl: "https://cdn.hyse.app/comics/metaverse-cavalry/th.webp",
+      coverUrl: "https://cdn.hyse.app/comics/metaverse-cavalry/cv.webp",
     },
     {
       id: "LPLc5tsY",
@@ -27,10 +25,8 @@ export const catalog: Catalog = {
       title: "Forbidden Treasures",
       synopsis:
         "In a world where ancient civilizations left secrets buried in forgotten temples, a young archaeologist embarks on risky expeditions in search of relics that could change the fate of humanity.",
-      thumbnailUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/forbidden-treasures/th.webp",
-      coverUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/forbidden-treasures/cv.webp",
+      thumbnailUrl: "https://cdn.hyse.app/comics/forbidden-treasures/th.webp",
+      coverUrl: "https://cdn.hyse.app/comics/forbidden-treasures/cv.webp",
     },
     {
       id: "iEdqrCrJ",
@@ -42,10 +38,8 @@ export const catalog: Catalog = {
       title: "Skate Champion",
       synopsis:
         "From the streets to the world stage, a young skater chases his dream of becoming the greatest of all time. With every trick, every fall, and every victory, his passion burns brighter.",
-      thumbnailUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/skate-champion/th.webp",
-      coverUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/skate-champion/cv.webp",
+      thumbnailUrl: "https://cdn.hyse.app/comics/skate-champion/th.webp",
+      coverUrl: "https://cdn.hyse.app/comics/skate-champion/cv.webp",
     },
     {
       id: "t7uzBpFU",
@@ -57,10 +51,8 @@ export const catalog: Catalog = {
       title: "Blood and Gold",
       synopsis:
         "On the high seas, a fearless pirate captain with an iron will, a missing leg, and a single eye chases the ultimate treasure. With his loyal crew by his side, he battles storms, enemies, and fate itself.",
-      thumbnailUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/blood-and-gold/th.webp",
-      coverUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/blood-and-gold/cv.webp",
+      thumbnailUrl: "https://cdn.hyse.app/comics/blood-and-gold/th.webp",
+      coverUrl: "https://cdn.hyse.app/comics/blood-and-gold/cv.webp",
     },
     {
       id: "9eaVmAst",
@@ -73,9 +65,8 @@ export const catalog: Catalog = {
       synopsis:
         "In a grand academy of magic, a young girl begins her journey as an apprentice of witchcraft. Between brewing potions, casting spells, and facing mysterious trials, she must prove her courage and unlock her true power.",
       thumbnailUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/apprentice-of-witchcraft/th.webp",
-      coverUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/apprentice-of-witchcraft/cv.webp",
+        "https://cdn.hyse.app/comics/apprentice-of-witchcraft/th.webp",
+      coverUrl: "https://cdn.hyse.app/comics/apprentice-of-witchcraft/cv.webp",
     },
     {
       id: "4ShLAvTY",
@@ -87,10 +78,8 @@ export const catalog: Catalog = {
       title: "The Purifier",
       synopsis:
         "In a world where demons prey upon human souls, a warrior priest walks the line between faith and fury. Armed with his sacred blade, he battles the darkness within mankind — and within himself.",
-      thumbnailUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/the-purifier/th.webp",
-      coverUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/the-purifier/cv.webp",
+      thumbnailUrl: "https://cdn.hyse.app/comics/the-purifier/th.webp",
+      coverUrl: "https://cdn.hyse.app/comics/the-purifier/cv.webp",
     },
   ],
   chapters: [
@@ -162,8 +151,7 @@ export const catalog: Catalog = {
     {
       id: "hL12iPBkjxL1",
       chapterId: "3URztCal8w",
-      imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/metaverse-cavalry/ch1-pg1.webp",
+      imageUrl: "https://cdn.hyse.app/comics/metaverse-cavalry/ch1-pg1.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: null,
@@ -171,8 +159,7 @@ export const catalog: Catalog = {
     {
       id: "DudTXoHOKAYO",
       chapterId: "3URztCal8w",
-      imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/metaverse-cavalry/ch1-pg2.webp",
+      imageUrl: "https://cdn.hyse.app/comics/metaverse-cavalry/ch1-pg2.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: null,
@@ -180,8 +167,7 @@ export const catalog: Catalog = {
     {
       id: "yzSRqK2NZKwW",
       chapterId: "3URztCal8w",
-      imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/metaverse-cavalry/ch1-pg3.webp",
+      imageUrl: "https://cdn.hyse.app/comics/metaverse-cavalry/ch1-pg3.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: null,
@@ -189,8 +175,7 @@ export const catalog: Catalog = {
     {
       id: "zNzTHIRtvxP2",
       chapterId: "3URztCal8w",
-      imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/metaverse-cavalry/ch1-pg4.webp",
+      imageUrl: "https://cdn.hyse.app/comics/metaverse-cavalry/ch1-pg4.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: null,
@@ -198,8 +183,7 @@ export const catalog: Catalog = {
     {
       id: "F4dhc2moeLqL",
       chapterId: "77Pbvn95Tz",
-      imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/forbidden-treasures/ch1-pg1.webp",
+      imageUrl: "https://cdn.hyse.app/comics/forbidden-treasures/ch1-pg1.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: "uncoated-paper",
@@ -207,8 +191,7 @@ export const catalog: Catalog = {
     {
       id: "C4llozTOUTq6",
       chapterId: "77Pbvn95Tz",
-      imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/forbidden-treasures/ch1-pg2.webp",
+      imageUrl: "https://cdn.hyse.app/comics/forbidden-treasures/ch1-pg2.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: "uncoated-paper",
@@ -216,8 +199,7 @@ export const catalog: Catalog = {
     {
       id: "g6Xibl9M3eCF",
       chapterId: "77Pbvn95Tz",
-      imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/forbidden-treasures/ch1-pg3.webp",
+      imageUrl: "https://cdn.hyse.app/comics/forbidden-treasures/ch1-pg3.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: "uncoated-paper",
@@ -225,8 +207,7 @@ export const catalog: Catalog = {
     {
       id: "9qCb7Grf0Z3C",
       chapterId: "cIPaxxhdRk",
-      imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/forbidden-treasures/ch2-pg1.webp",
+      imageUrl: "https://cdn.hyse.app/comics/forbidden-treasures/ch2-pg1.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: "uncoated-paper",
@@ -234,8 +215,7 @@ export const catalog: Catalog = {
     {
       id: "WtUltVQkXfGD",
       chapterId: "cIPaxxhdRk",
-      imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/forbidden-treasures/ch2-pg2.webp",
+      imageUrl: "https://cdn.hyse.app/comics/forbidden-treasures/ch2-pg2.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: "uncoated-paper",
@@ -243,8 +223,7 @@ export const catalog: Catalog = {
     {
       id: "JXYWpZLLSsX8",
       chapterId: "cIPaxxhdRk",
-      imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/forbidden-treasures/ch2-pg3.webp",
+      imageUrl: "https://cdn.hyse.app/comics/forbidden-treasures/ch2-pg3.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: "uncoated-paper",
@@ -252,8 +231,7 @@ export const catalog: Catalog = {
     {
       id: "HRGi1AmGMqIQ",
       chapterId: "8n86aCriNv",
-      imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/forbidden-treasures/ch3-pg1.webp",
+      imageUrl: "https://cdn.hyse.app/comics/forbidden-treasures/ch3-pg1.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: "uncoated-paper",
@@ -261,8 +239,7 @@ export const catalog: Catalog = {
     {
       id: "Z1q1ZsMl09zz",
       chapterId: "8n86aCriNv",
-      imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/forbidden-treasures/ch3-pg2.webp",
+      imageUrl: "https://cdn.hyse.app/comics/forbidden-treasures/ch3-pg2.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: "uncoated-paper",
@@ -270,8 +247,7 @@ export const catalog: Catalog = {
     {
       id: "V1UjEhS4zcfM",
       chapterId: "8n86aCriNv",
-      imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/forbidden-treasures/ch3-pg3.webp",
+      imageUrl: "https://cdn.hyse.app/comics/forbidden-treasures/ch3-pg3.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: "uncoated-paper",
@@ -279,8 +255,7 @@ export const catalog: Catalog = {
     {
       id: "zXXAJX34uh5f",
       chapterId: "mduaZ9Iu3k",
-      imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/skate-champion/ch1-pg1.webp",
+      imageUrl: "https://cdn.hyse.app/comics/skate-champion/ch1-pg1.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: "recycled-paper",
@@ -288,8 +263,7 @@ export const catalog: Catalog = {
     {
       id: "4IsYMn6qYoVd",
       chapterId: "mduaZ9Iu3k",
-      imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/skate-champion/ch1-pg2.webp",
+      imageUrl: "https://cdn.hyse.app/comics/skate-champion/ch1-pg2.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: "recycled-paper",
@@ -297,8 +271,7 @@ export const catalog: Catalog = {
     {
       id: "SATeaYapvzwf",
       chapterId: "mduaZ9Iu3k",
-      imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/skate-champion/ch1-pg3.webp",
+      imageUrl: "https://cdn.hyse.app/comics/skate-champion/ch1-pg3.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: "recycled-paper",
@@ -306,8 +279,7 @@ export const catalog: Catalog = {
     {
       id: "MdBg2Xscgq6Q",
       chapterId: "h4Ot0UrDfB",
-      imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/blood-and-gold/ch1-pg1.webp",
+      imageUrl: "https://cdn.hyse.app/comics/blood-and-gold/ch1-pg1.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: "parchment",
@@ -315,8 +287,7 @@ export const catalog: Catalog = {
     {
       id: "VBbOwxUVGWyY",
       chapterId: "h4Ot0UrDfB",
-      imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/blood-and-gold/ch1-pg2.webp",
+      imageUrl: "https://cdn.hyse.app/comics/blood-and-gold/ch1-pg2.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: "parchment",
@@ -324,8 +295,7 @@ export const catalog: Catalog = {
     {
       id: "XinVfOSOlwAA",
       chapterId: "h4Ot0UrDfB",
-      imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/blood-and-gold/ch1-pg3.webp",
+      imageUrl: "https://cdn.hyse.app/comics/blood-and-gold/ch1-pg3.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: "parchment",
@@ -333,8 +303,7 @@ export const catalog: Catalog = {
     {
       id: "LzlhPril6R3S",
       chapterId: "h4Ot0UrDfB",
-      imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/blood-and-gold/ch1-pg4.webp",
+      imageUrl: "https://cdn.hyse.app/comics/blood-and-gold/ch1-pg4.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: "parchment",
@@ -343,7 +312,7 @@ export const catalog: Catalog = {
       id: "XTX0kqHXv3XG",
       chapterId: "B7e2KQ40pw",
       imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/apprentice-of-witchcraft/ch1-pg1.webp",
+        "https://cdn.hyse.app/comics/apprentice-of-witchcraft/ch1-pg1.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: "newsprint",
@@ -352,7 +321,7 @@ export const catalog: Catalog = {
       id: "YdJZNZPhtiUX",
       chapterId: "B7e2KQ40pw",
       imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/apprentice-of-witchcraft/ch1-pg2.webp",
+        "https://cdn.hyse.app/comics/apprentice-of-witchcraft/ch1-pg2.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: "newsprint",
@@ -361,7 +330,7 @@ export const catalog: Catalog = {
       id: "z1lTnhEqxxZG",
       chapterId: "B7e2KQ40pw",
       imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/apprentice-of-witchcraft/ch1-pg3.webp",
+        "https://cdn.hyse.app/comics/apprentice-of-witchcraft/ch1-pg3.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: "newsprint",
@@ -370,7 +339,7 @@ export const catalog: Catalog = {
       id: "j9zFHiavtswx",
       chapterId: "ppgL2CuVHR",
       imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/apprentice-of-witchcraft/ch2-pg1.webp",
+        "https://cdn.hyse.app/comics/apprentice-of-witchcraft/ch2-pg1.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: "newsprint",
@@ -379,7 +348,7 @@ export const catalog: Catalog = {
       id: "50Dbe0UEG9iy",
       chapterId: "ppgL2CuVHR",
       imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/apprentice-of-witchcraft/ch2-pg2.webp",
+        "https://cdn.hyse.app/comics/apprentice-of-witchcraft/ch2-pg2.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: "newsprint",
@@ -388,7 +357,7 @@ export const catalog: Catalog = {
       id: "OFgYzDtf58Vk",
       chapterId: "ppgL2CuVHR",
       imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/apprentice-of-witchcraft/ch2-pg3.webp",
+        "https://cdn.hyse.app/comics/apprentice-of-witchcraft/ch2-pg3.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: "newsprint",
@@ -397,7 +366,7 @@ export const catalog: Catalog = {
       id: "Ks90KKvPVXKv",
       chapterId: "ppgL2CuVHR",
       imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/apprentice-of-witchcraft/ch2-pg4.webp",
+        "https://cdn.hyse.app/comics/apprentice-of-witchcraft/ch2-pg4.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: "newsprint",
@@ -406,7 +375,7 @@ export const catalog: Catalog = {
       id: "LnR7SZyywXaP",
       chapterId: "ppgL2CuVHR",
       imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/apprentice-of-witchcraft/ch2-pg5.webp",
+        "https://cdn.hyse.app/comics/apprentice-of-witchcraft/ch2-pg5.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: "newsprint",
@@ -414,8 +383,7 @@ export const catalog: Catalog = {
     {
       id: "iLp24SwA5fBD",
       chapterId: "LlAkuYOs5J",
-      imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/the-purifier/ch1-pg1.webp",
+      imageUrl: "https://cdn.hyse.app/comics/the-purifier/ch1-pg1.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: "uncoated-paper-inked",
@@ -423,8 +391,7 @@ export const catalog: Catalog = {
     {
       id: "BYR877ZlOsZE",
       chapterId: "LlAkuYOs5J",
-      imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/the-purifier/ch1-pg2.webp",
+      imageUrl: "https://cdn.hyse.app/comics/the-purifier/ch1-pg2.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: "uncoated-paper-inked",
@@ -432,8 +399,7 @@ export const catalog: Catalog = {
     {
       id: "98SWWdBWqRmc",
       chapterId: "LlAkuYOs5J",
-      imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/the-purifier/ch1-pg3.webp",
+      imageUrl: "https://cdn.hyse.app/comics/the-purifier/ch1-pg3.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: "uncoated-paper-inked",
@@ -441,8 +407,7 @@ export const catalog: Catalog = {
     {
       id: "euF02qcm8ZYU",
       chapterId: "LlAkuYOs5J",
-      imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/comics/the-purifier/ch1-pg4.webp",
+      imageUrl: "https://cdn.hyse.app/comics/the-purifier/ch1-pg4.webp",
       imageWidth: 1080,
       imageHeight: 720,
       backgroundTexture: "uncoated-paper-inked",
@@ -471,10 +436,8 @@ export const catalog: Catalog = {
         id: "xhMmYL0qjhVK",
         username: "luckasnix",
         displayName: "Kasnix",
-        avatarUrl:
-          "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/users/luckasnix/av.webp",
-        coverUrl:
-          "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/users/luckasnix/co.webp",
+        avatarUrl: "https://cdn.hyse.app/users/luckasnix/av.webp",
+        coverUrl: "https://cdn.hyse.app/users/luckasnix/co.webp",
         preferredLanguage: "en-US",
         roles: [
           "comics:owner",
@@ -497,10 +460,8 @@ export const catalog: Catalog = {
         id: "40gHsx5wC4xV",
         username: "johndoe",
         displayName: "John Doe",
-        avatarUrl:
-          "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/users/johndoe/av.webp",
-        coverUrl:
-          "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/users/johndoe/co.webp",
+        avatarUrl: null,
+        coverUrl: null,
         preferredLanguage: "en-US",
         roles: ["comics:writer"],
         socialLinks: {
@@ -518,10 +479,8 @@ export const catalog: Catalog = {
         id: "sOXaMS9a6t8z",
         username: "joaodasilva",
         displayName: "João da Silva",
-        avatarUrl:
-          "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/users/joaodasilva/av.webp",
-        coverUrl:
-          "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/users/joaodasilva/co.webp",
+        avatarUrl: null,
+        coverUrl: null,
         preferredLanguage: "pt-BR",
         roles: ["comics:penciller", "comics:letterer"],
         socialLinks: {
@@ -564,8 +523,7 @@ export const catalog: Catalog = {
   advertisements: [
     {
       id: "the-gospel-of-the-presence",
-      imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/advertisements/home/ad-1.webp",
+      imageUrl: "https://cdn.hyse.app/advertisements/home/ad-1.webp",
       cta: {
         url: "https://evangelhodapresenca.com",
         label: "Saiba mais",
@@ -575,8 +533,7 @@ export const catalog: Catalog = {
     },
     {
       id: "active-listening",
-      imageUrl:
-        "https://ncruxkkvlxobsrzmvbkz.supabase.co/storage/v1/object/public/advertisements/home/ad-2.webp",
+      imageUrl: "https://cdn.hyse.app/advertisements/home/ad-2.webp",
       cta: {
         url: "https://escutaativa.métodoada.com",
         label: "Saiba mais",
