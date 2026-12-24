@@ -31,6 +31,8 @@ flowchart LR
     API -.->|imports| Contracts
 ```
 
+See the [infrastructure guide](docs/infrastructure.md) for domain registration, DNS, image hosting and Worker configuration.
+
 ## 🚀 Getting started
 
 Install the Node.js version in [`.nvmrc`](.nvmrc) and the pnpm version specified by `packageManager` in [`package.json`](package.json). The workspace uses `pn` as shorthand for pnpm.

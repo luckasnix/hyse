@@ -2,6 +2,8 @@
 
 Applications in this workspace target Cloudflare Workers. Each application owns its Worker configuration and deployment scripts. Select the application you intend to publish before running its commands.
 
+Before changing a public hostname, check the [infrastructure guide](infrastructure.md) for the DNS provider, the image CDN and the private API binding.
+
 ## Prepare the workspace
 
 From the repository root, install dependencies using the Node.js version in [`.nvmrc`](../.nvmrc) and the pnpm version in [`package.json`](../package.json).
