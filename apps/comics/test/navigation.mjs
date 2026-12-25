@@ -90,6 +90,7 @@ test("client navigation reuses loaders and loads chapter credits only when opene
   expectCalls(1);
   await selectTab("Chapters");
   await text("The Idol of Aztal'Kha").click();
+  await button("Got it").click();
   await text("1 / 3").waitFor();
   await button("Next page (→)").click();
   await text("2 / 3").waitFor();
@@ -107,6 +108,7 @@ test("client navigation reuses loaders and loads chapter credits only when opene
   await button("Reverse order").click();
   await text("The Jade Buddha").click();
   await page.waitForURL("**/chapters/cIPaxxhdRk");
+  await button("Got it").click();
   await page.locator('[data-page-id="9qCb7Grf0Z3C"]').waitFor();
   await text("1 / 3").waitFor();
   expectCalls(1);
@@ -124,6 +126,7 @@ test("client navigation reuses loaders and loads chapter credits only when opene
   expectCalls(1);
   await text("Metaverse Cavalry").click();
   await text("The Knight's Departure").click();
+  await button("Got it").click();
   await text("1 / 4").waitFor();
   expectCalls(1);
   await button("More (m)").click();

@@ -5,6 +5,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import { useRef } from "react";
 
 import { ComicReaderDrawer } from "#/components/comic-reader-drawer.tsx";
+import { ComicReaderNoticeModal } from "#/components/comic-reader-notice-modal.tsx";
 import { ComicReaderToolbar } from "#/components/comic-reader-toolbar.tsx";
 import { ComicReaderViewport } from "#/components/comic-reader-viewport.tsx";
 import { carouselDirectionFrom } from "#/constants/comics.ts";
@@ -60,6 +61,7 @@ export const ComicReaderSection = () => {
         toggleDrawer={toggleDrawer}
       />
       <ComicReaderDrawer isOpen={isDrawerOpen} onClose={closeDrawer} />
+      <ComicReaderNoticeModal direction={comic.direction} />
     </Stack>
   );
 };

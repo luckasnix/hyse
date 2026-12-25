@@ -55,6 +55,12 @@
     "credits": "Credits"
   },
   "reader": {
+    "notice": {
+      "title": "Before you start reading",
+      "western": "This comic follows the Western reading order. Read panels and speech bubbles from left to right and use the right arrow (→) to go to the next page.",
+      "eastern": "This comic follows the Eastern reading order. Read panels and speech bubbles from right to left and use the left arrow (←) to go to the next page.",
+      "confirm": "Got it"
+    },
     "home": "Home",
     "exitFullscreen": "Exit fullscreen (f)",
     "enterFullscreen": "Enter fullscreen (f)",

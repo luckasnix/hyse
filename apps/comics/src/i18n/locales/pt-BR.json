@@ -55,6 +55,12 @@
     "credits": "Créditos"
   },
   "reader": {
+    "notice": {
+      "title": "Antes de começar a leitura",
+      "western": "Este quadrinho possui leitura ocidental. Leia os quadros e balões da esquerda para a direita e use a seta para a direita (→) para avançar para a próxima página.",
+      "eastern": "Este quadrinho possui leitura oriental. Leia os quadros e balões da direita para a esquerda e use a seta para a esquerda (←) para avançar para a próxima página.",
+      "confirm": "Entendi"
+    },
     "home": "Início",
     "exitFullscreen": "Sair da tela cheia (f)",
     "enterFullscreen": "Entrar em tela cheia (f)",
