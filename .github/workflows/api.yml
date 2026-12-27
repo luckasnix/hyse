@@ -7,10 +7,6 @@ on:
       - main
     paths:
       - 'apps/api/**'
-      - 'apps/comics/package.json'
-      - 'apps/comics/src/graphql/**'
-      - 'apps/comics/src/routes/api/**'
-      - 'apps/comics/src/types/**'
       - 'packages/**'
       - 'package.json'
       - 'pnpm-lock.yaml'
@@ -50,8 +46,7 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           if git diff --quiet "$BASE_SHA" HEAD -- \
-            apps/api apps/comics/package.json apps/comics/src/graphql \
-            apps/comics/src/routes/api apps/comics/src/types packages \
+            apps/api packages \
             package.json pnpm-lock.yaml pnpm-workspace.yaml scripts/workers.mjs .nvmrc .gitignore \
             .github/workflows/api.yml .husky .vscode biome.json
           then

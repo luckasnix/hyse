@@ -57,21 +57,19 @@ test("client navigation reuses loaders and loads chapter credits only when opene
   const documents = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("request", (request) => {
-    const { pathname } = new URL(request.url());
-    if (request.resourceType() === "document") {
-      documents.push(pathname);
+    const type = request.resourceType();
+    if (type === "document") {
+      documents.push(new URL(request.url()).pathname);
     }
-    if (
-      pathname.startsWith("/_serverFn/") ||
-      pathname.startsWith("/api/") ||
-      pathname.endsWith("/graphql")
-    ) {
-      calls.push(pathname);
+    if (type === "fetch" || type === "xhr") {
+      calls.push(request.url());
     }
   });
   const expectCalls = (count) => {
     assert.equal(calls.length, count, calls.join(", "));
-    assert.ok(calls.every((path) => path.startsWith("/_serverFn/")));
+    for (const url of calls) {
+      assert.ok(url.startsWith(`${origin}/_serverFn/`), url);
+    }
     calls.length = 0;
   };
   const button = (name) => page.getByRole("button", { name, exact: true });

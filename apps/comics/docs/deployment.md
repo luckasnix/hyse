@@ -1,6 +1,6 @@
 # Hyse Comics deployment
 
-Hyse Comics builds as the `hyse-comics-web` Cloudflare Worker. It serves the rendered pages, `/api` routes, and static assets. Follow the [workspace deployment guide](../../../docs/deployment.md) for installation and publishing. Run app commands from `apps/comics`.
+Hyse Comics builds as the `hyse-comics-web` Cloudflare Worker. It serves rendered pages, server functions and static assets. Follow the [workspace deployment guide](../../../docs/deployment.md) for installation and publishing. Run app commands from `apps/comics`.
 
 ## Worker configuration
 
@@ -26,8 +26,8 @@ Run these checks in the production preview and again at the published URL.
 
 - Open the homepage and confirm the recommendations load.
 - Open a comic, a chapter, and a user profile directly by URL to check server-side rendering.
-- Check that covers and chapter images load from their external URLs. Open the reader drawer, check chapter credits and change chapters. Confirm that the browser makes no data requests to `/api/*` or `/comics/graphql`.
-- Keep `/api/comics` available for REST parity until the old backend is retired. Roll back Comics before the API if both releases need reverting.
+- Check that covers and chapter images load from their external URLs. Open the reader drawer, check chapter credits and change chapters. Confirm that the browser loads data only through server functions on the Comics origin.
+- Roll back Comics before the API if both releases need reverting.
 
 After the first deployment, the Worker can use a [Cloudflare Custom Domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) such as `comics.hyse.app` if the account manages the `hyse.app` zone.
 

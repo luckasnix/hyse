@@ -1,15 +1,9 @@
 import { exports } from "cloudflare:workers";
-import { describe, expect, inject, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { createComicsApi } from "../src/modules/comics/index.ts";
 import { createMockRepository } from "../src/modules/comics/mock-repository.ts";
 import { catalog } from "../src/modules/comics/mocks/catalog.ts";
 import { scalars } from "../src/modules/comics/scalars.ts";
-
-declare module "vitest" {
-  interface ProvidedContext {
-    rest: { route: string; id?: string; query: string; expected: unknown }[];
-  }
-}
 
 const endpoint = "https://hyse-api/comics/graphql";
 const post = (query: string, id?: string) =>
@@ -25,10 +19,160 @@ const execute = async (query: string, id?: string) => {
   return response.json();
 };
 
-describe("Comics REST parity", () => {
-  it.each(inject("rest"))("$route ($id)", async ({ id, query, expected }) => {
-    expect(await execute(query, id)).toEqual({ data: { result: expected } });
+describe("Comics GraphQL catalog", () => {
+  const comicFields =
+    "id structure orientation direction genres contentWarnings title synopsis thumbnailUrl coverUrl";
+  const chapterFields = "id comicId title synopsis";
+  const pageFields =
+    "id chapterId imageUrl imageWidth imageHeight backgroundTexture";
+  const profileFields =
+    "id username displayName avatarUrl coverUrl preferredLanguage roles socialLinks { x instagram }";
+  const creditFields = `roles user { ${profileFields} }`;
+  const recommendationFields = `id title comics { ${comicFields} }`;
+  const adFields = "id imageUrl cta { url label position tone }";
+
+  const recommendations = catalog.recommendations.map(
+    ({ comicIds, ...shelf }) => ({
+      ...shelf,
+      comics: comicIds.map((id) =>
+        catalog.comics.find((comic) => comic.id === id),
+      ),
+    }),
+  );
+
+  it("lists comics, recommendations and advertisements in catalog order", async () => {
+    expect(
+      await execute(`{
+      comics { ${comicFields} }
+      recommendations { ${recommendationFields} }
+      advertisements { ${adFields} }
+    }`),
+    ).toEqual({
+      data: {
+        comics: catalog.comics,
+        recommendations,
+        advertisements: catalog.advertisements,
+      },
+    });
   });
+
+  it.each(recommendations)(
+    "loads recommendation $id",
+    async (recommendation) => {
+      const result = await execute(
+        `query ($id: ID!) { recommendation(id: $id) { ${recommendationFields} } }`,
+        recommendation.id,
+      );
+      expect(result).toEqual({ data: { recommendation } });
+    },
+  );
+
+  it.each(catalog.advertisements)(
+    "loads advertisement $id",
+    async (advertisement) => {
+      const result = await execute(
+        `query ($id: ID!) { advertisement(id: $id) { ${adFields} } }`,
+        advertisement.id,
+      );
+      expect(result).toEqual({ data: { advertisement } });
+    },
+  );
+
+  // Keep the expected work order and roles independent of the repository's grouping logic.
+  const contributor = catalog.users.find(
+    ({ profile }) => profile.id === "xhMmYL0qjhVK",
+  )?.profile;
+  const contributions = [
+    { comicId: "QhbGUrW2", chapterId: "3URztCal8w", roles: ["comics:writer"] },
+    {
+      comicId: "iEdqrCrJ",
+      chapterId: "mduaZ9Iu3k",
+      roles: ["comics:letterer"],
+    },
+    { comicId: "4ShLAvTY", chapterId: "LlAkuYOs5J", roles: ["comics:editor"] },
+  ];
+
+  it.each(catalog.comics)(
+    "loads comic $id with its chapters and credits",
+    async (comic) => {
+      const result = await execute(
+        `query ($id: ID!) {
+        comic(id: $id) {
+          ${comicFields}
+          chapters { ${chapterFields} }
+          credits { ${creditFields} }
+        }
+      }`,
+        comic.id,
+      );
+      const chapters = catalog.chapters.filter(
+        ({ comicId }) => comicId === comic.id,
+      );
+      const credits = contributions
+        .filter(({ comicId }) => comicId === comic.id)
+        .map(({ roles }) => ({ user: contributor, roles }));
+      expect(result).toEqual({
+        data: { comic: { ...comic, chapters, credits } },
+      });
+    },
+  );
+
+  it.each(catalog.chapters)(
+    "loads chapter $id with its pages and credits",
+    async (chapter) => {
+      const result = await execute(
+        `query ($id: ID!) {
+        chapter(id: $id) {
+          ${chapterFields}
+          pages { ${pageFields} }
+          credits { ${creditFields} }
+        }
+      }`,
+        chapter.id,
+      );
+      const pages = catalog.pages.filter(
+        ({ chapterId }) => chapterId === chapter.id,
+      );
+      const credits = contributions
+        .filter(({ chapterId }) => chapterId === chapter.id)
+        .map(({ roles }) => ({ user: contributor, roles }));
+      expect(result).toEqual({
+        data: { chapter: { ...chapter, pages, credits } },
+      });
+    },
+  );
+
+  it.each(catalog.pages)("loads page $id", async (page) => {
+    const result = await execute(
+      `query ($id: ID!) { page(id: $id) { ${pageFields} } }`,
+      page.id,
+    );
+    expect(result).toEqual({ data: { page } });
+  });
+
+  it.each(catalog.users)(
+    "loads profile, preferences and works for $profile.username",
+    async (user) => {
+      const result = await execute(
+        `query ($id: ID!) {
+        user(id: $id) {
+          profile { ${profileFields} }
+          preferences { theme readingAxis }
+          works { roles comic { ${comicFields} } }
+        }
+      }`,
+        user.profile.id,
+      );
+      const works =
+        user.profile.id === contributor?.id
+          ? contributions.map(({ comicId, roles }) => ({
+              comic: catalog.comics.find(({ id }) => id === comicId),
+              roles,
+            }))
+          : [];
+      expect(result).toEqual({ data: { user: { ...user, works } } });
+    },
+  );
 });
 
 it("loads sibling chapters and only the current chapter's pages", async () => {

@@ -14,20 +14,9 @@ import { Route as Char123LocaleChar125IndexRouteImport } from './routes/{-$local
 import { Route as Char123LocaleChar125SettingsRouteImport } from './routes/{-$locale}/settings.tsx'
 import { Route as Char123LocaleChar125SignInRouteImport } from './routes/{-$locale}/sign-in.tsx'
 import { Route as Char123LocaleChar125SignUpRouteImport } from './routes/{-$locale}/sign-up.tsx'
-import { Route as ApiAdvertisementsChar123AdvertisementIdChar125RouteImport } from './routes/api/advertisements/{-$advertisementId}.ts'
-import { Route as ApiChaptersChapterIdRouteImport } from './routes/api/chapters/$chapterId.ts'
-import { Route as ApiComicsChar123ComicIdChar125RouteImport } from './routes/api/comics/{-$comicId}.ts'
-import { Route as ApiPagesPageIdRouteImport } from './routes/api/pages/$pageId.ts'
-import { Route as ApiRecommendationsChar123RecommendationIdChar125RouteImport } from './routes/api/recommendations/{-$recommendationId}.ts'
-import { Route as ApiUsersUserIdRouteImport } from './routes/api/users/$userId.ts'
 import { Route as Char123LocaleChar125ChaptersChapterIdRouteImport } from './routes/{-$locale}/chapters/$chapterId.tsx'
 import { Route as Char123LocaleChar125ComicsComicIdRouteImport } from './routes/{-$locale}/comics/$comicId.tsx'
 import { Route as Char123LocaleChar125UsersUserIdRouteImport } from './routes/{-$locale}/users/$userId.tsx'
-import { Route as ApiChaptersChapterIdCreditsRouteImport } from './routes/api/chapters/$chapterId.credits.ts'
-import { Route as ApiChaptersChapterIdPagesRouteImport } from './routes/api/chapters/$chapterId.pages.ts'
-import { Route as ApiComicsComicIdChaptersRouteImport } from './routes/api/comics/$comicId.chapters.ts'
-import { Route as ApiComicsComicIdCreditsRouteImport } from './routes/api/comics/$comicId.credits.ts'
-import { Route as ApiUsersUserIdWorksRouteImport } from './routes/api/users/$userId.works.ts'
 
 const Char123LocaleChar125RouteRoute =
   Char123LocaleChar125RouteRouteImport.update({
@@ -59,39 +48,6 @@ const Char123LocaleChar125SignUpRoute =
     path: '/sign-up',
     getParentRoute: () => Char123LocaleChar125RouteRoute,
   } as any)
-const ApiAdvertisementsChar123AdvertisementIdChar125Route =
-  ApiAdvertisementsChar123AdvertisementIdChar125RouteImport.update({
-    id: '/api/advertisements/{-$advertisementId}',
-    path: '/api/advertisements/{-$advertisementId}',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiChaptersChapterIdRoute = ApiChaptersChapterIdRouteImport.update({
-  id: '/api/chapters/$chapterId',
-  path: '/api/chapters/$chapterId',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiComicsChar123ComicIdChar125Route =
-  ApiComicsChar123ComicIdChar125RouteImport.update({
-    id: '/api/comics/{-$comicId}',
-    path: '/api/comics/{-$comicId}',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiPagesPageIdRoute = ApiPagesPageIdRouteImport.update({
-  id: '/api/pages/$pageId',
-  path: '/api/pages/$pageId',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiRecommendationsChar123RecommendationIdChar125Route =
-  ApiRecommendationsChar123RecommendationIdChar125RouteImport.update({
-    id: '/api/recommendations/{-$recommendationId}',
-    path: '/api/recommendations/{-$recommendationId}',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiUsersUserIdRoute = ApiUsersUserIdRouteImport.update({
-  id: '/api/users/$userId',
-  path: '/api/users/$userId',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const Char123LocaleChar125ChaptersChapterIdRoute =
   Char123LocaleChar125ChaptersChapterIdRouteImport.update({
     id: '/chapters/$chapterId',
@@ -110,34 +66,6 @@ const Char123LocaleChar125UsersUserIdRoute =
     path: '/users/$userId',
     getParentRoute: () => Char123LocaleChar125RouteRoute,
   } as any)
-const ApiChaptersChapterIdCreditsRoute =
-  ApiChaptersChapterIdCreditsRouteImport.update({
-    id: '/credits',
-    path: '/credits',
-    getParentRoute: () => ApiChaptersChapterIdRoute,
-  } as any)
-const ApiChaptersChapterIdPagesRoute =
-  ApiChaptersChapterIdPagesRouteImport.update({
-    id: '/pages',
-    path: '/pages',
-    getParentRoute: () => ApiChaptersChapterIdRoute,
-  } as any)
-const ApiComicsComicIdChaptersRoute =
-  ApiComicsComicIdChaptersRouteImport.update({
-    id: '/api/comics/$comicId/chapters',
-    path: '/api/comics/$comicId/chapters',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiComicsComicIdCreditsRoute = ApiComicsComicIdCreditsRouteImport.update({
-  id: '/api/comics/$comicId/credits',
-  path: '/api/comics/$comicId/credits',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiUsersUserIdWorksRoute = ApiUsersUserIdWorksRouteImport.update({
-  id: '/works',
-  path: '/works',
-  getParentRoute: () => ApiUsersUserIdRoute,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/{-$locale}': typeof Char123LocaleChar125RouteRouteWithChildren
@@ -145,40 +73,18 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/sign-in': typeof Char123LocaleChar125SignInRoute
   '/{-$locale}/sign-up': typeof Char123LocaleChar125SignUpRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
-  '/api/advertisements/{-$advertisementId}': typeof ApiAdvertisementsChar123AdvertisementIdChar125Route
-  '/api/chapters/$chapterId': typeof ApiChaptersChapterIdRouteWithChildren
-  '/api/comics/{-$comicId}': typeof ApiComicsChar123ComicIdChar125Route
-  '/api/pages/$pageId': typeof ApiPagesPageIdRoute
-  '/api/recommendations/{-$recommendationId}': typeof ApiRecommendationsChar123RecommendationIdChar125Route
-  '/api/users/$userId': typeof ApiUsersUserIdRouteWithChildren
   '/{-$locale}/chapters/$chapterId': typeof Char123LocaleChar125ChaptersChapterIdRoute
   '/{-$locale}/comics/$comicId': typeof Char123LocaleChar125ComicsComicIdRoute
   '/{-$locale}/users/$userId': typeof Char123LocaleChar125UsersUserIdRoute
-  '/api/chapters/$chapterId/credits': typeof ApiChaptersChapterIdCreditsRoute
-  '/api/chapters/$chapterId/pages': typeof ApiChaptersChapterIdPagesRoute
-  '/api/comics/$comicId/chapters': typeof ApiComicsComicIdChaptersRoute
-  '/api/comics/$comicId/credits': typeof ApiComicsComicIdCreditsRoute
-  '/api/users/$userId/works': typeof ApiUsersUserIdWorksRoute
 }
 export interface FileRoutesByTo {
   '/{-$locale}/settings': typeof Char123LocaleChar125SettingsRoute
   '/{-$locale}/sign-in': typeof Char123LocaleChar125SignInRoute
   '/{-$locale}/sign-up': typeof Char123LocaleChar125SignUpRoute
   '/{-$locale}': typeof Char123LocaleChar125IndexRoute
-  '/api/advertisements/{-$advertisementId}': typeof ApiAdvertisementsChar123AdvertisementIdChar125Route
-  '/api/chapters/$chapterId': typeof ApiChaptersChapterIdRouteWithChildren
-  '/api/comics/{-$comicId}': typeof ApiComicsChar123ComicIdChar125Route
-  '/api/pages/$pageId': typeof ApiPagesPageIdRoute
-  '/api/recommendations/{-$recommendationId}': typeof ApiRecommendationsChar123RecommendationIdChar125Route
-  '/api/users/$userId': typeof ApiUsersUserIdRouteWithChildren
   '/{-$locale}/chapters/$chapterId': typeof Char123LocaleChar125ChaptersChapterIdRoute
   '/{-$locale}/comics/$comicId': typeof Char123LocaleChar125ComicsComicIdRoute
   '/{-$locale}/users/$userId': typeof Char123LocaleChar125UsersUserIdRoute
-  '/api/chapters/$chapterId/credits': typeof ApiChaptersChapterIdCreditsRoute
-  '/api/chapters/$chapterId/pages': typeof ApiChaptersChapterIdPagesRoute
-  '/api/comics/$comicId/chapters': typeof ApiComicsComicIdChaptersRoute
-  '/api/comics/$comicId/credits': typeof ApiComicsComicIdCreditsRoute
-  '/api/users/$userId/works': typeof ApiUsersUserIdWorksRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -187,20 +93,9 @@ export interface FileRoutesById {
   '/{-$locale}/sign-in': typeof Char123LocaleChar125SignInRoute
   '/{-$locale}/sign-up': typeof Char123LocaleChar125SignUpRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
-  '/api/advertisements/{-$advertisementId}': typeof ApiAdvertisementsChar123AdvertisementIdChar125Route
-  '/api/chapters/$chapterId': typeof ApiChaptersChapterIdRouteWithChildren
-  '/api/comics/{-$comicId}': typeof ApiComicsChar123ComicIdChar125Route
-  '/api/pages/$pageId': typeof ApiPagesPageIdRoute
-  '/api/recommendations/{-$recommendationId}': typeof ApiRecommendationsChar123RecommendationIdChar125Route
-  '/api/users/$userId': typeof ApiUsersUserIdRouteWithChildren
   '/{-$locale}/chapters/$chapterId': typeof Char123LocaleChar125ChaptersChapterIdRoute
   '/{-$locale}/comics/$comicId': typeof Char123LocaleChar125ComicsComicIdRoute
   '/{-$locale}/users/$userId': typeof Char123LocaleChar125UsersUserIdRoute
-  '/api/chapters/$chapterId/credits': typeof ApiChaptersChapterIdCreditsRoute
-  '/api/chapters/$chapterId/pages': typeof ApiChaptersChapterIdPagesRoute
-  '/api/comics/$comicId/chapters': typeof ApiComicsComicIdChaptersRoute
-  '/api/comics/$comicId/credits': typeof ApiComicsComicIdCreditsRoute
-  '/api/users/$userId/works': typeof ApiUsersUserIdWorksRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -210,40 +105,18 @@ export interface FileRouteTypes {
     | '/{-$locale}/sign-in'
     | '/{-$locale}/sign-up'
     | '/{-$locale}/'
-    | '/api/advertisements/{-$advertisementId}'
-    | '/api/chapters/$chapterId'
-    | '/api/comics/{-$comicId}'
-    | '/api/pages/$pageId'
-    | '/api/recommendations/{-$recommendationId}'
-    | '/api/users/$userId'
     | '/{-$locale}/chapters/$chapterId'
     | '/{-$locale}/comics/$comicId'
     | '/{-$locale}/users/$userId'
-    | '/api/chapters/$chapterId/credits'
-    | '/api/chapters/$chapterId/pages'
-    | '/api/comics/$comicId/chapters'
-    | '/api/comics/$comicId/credits'
-    | '/api/users/$userId/works'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/{-$locale}/settings'
     | '/{-$locale}/sign-in'
     | '/{-$locale}/sign-up'
     | '/{-$locale}'
-    | '/api/advertisements/{-$advertisementId}'
-    | '/api/chapters/$chapterId'
-    | '/api/comics/{-$comicId}'
-    | '/api/pages/$pageId'
-    | '/api/recommendations/{-$recommendationId}'
-    | '/api/users/$userId'
     | '/{-$locale}/chapters/$chapterId'
     | '/{-$locale}/comics/$comicId'
     | '/{-$locale}/users/$userId'
-    | '/api/chapters/$chapterId/credits'
-    | '/api/chapters/$chapterId/pages'
-    | '/api/comics/$comicId/chapters'
-    | '/api/comics/$comicId/credits'
-    | '/api/users/$userId/works'
   id:
     | '__root__'
     | '/{-$locale}'
@@ -251,32 +124,13 @@ export interface FileRouteTypes {
     | '/{-$locale}/sign-in'
     | '/{-$locale}/sign-up'
     | '/{-$locale}/'
-    | '/api/advertisements/{-$advertisementId}'
-    | '/api/chapters/$chapterId'
-    | '/api/comics/{-$comicId}'
-    | '/api/pages/$pageId'
-    | '/api/recommendations/{-$recommendationId}'
-    | '/api/users/$userId'
     | '/{-$locale}/chapters/$chapterId'
     | '/{-$locale}/comics/$comicId'
     | '/{-$locale}/users/$userId'
-    | '/api/chapters/$chapterId/credits'
-    | '/api/chapters/$chapterId/pages'
-    | '/api/comics/$comicId/chapters'
-    | '/api/comics/$comicId/credits'
-    | '/api/users/$userId/works'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   Char123LocaleChar125RouteRoute: typeof Char123LocaleChar125RouteRouteWithChildren
-  ApiAdvertisementsChar123AdvertisementIdChar125Route: typeof ApiAdvertisementsChar123AdvertisementIdChar125Route
-  ApiChaptersChapterIdRoute: typeof ApiChaptersChapterIdRouteWithChildren
-  ApiComicsChar123ComicIdChar125Route: typeof ApiComicsChar123ComicIdChar125Route
-  ApiPagesPageIdRoute: typeof ApiPagesPageIdRoute
-  ApiRecommendationsChar123RecommendationIdChar125Route: typeof ApiRecommendationsChar123RecommendationIdChar125Route
-  ApiUsersUserIdRoute: typeof ApiUsersUserIdRouteWithChildren
-  ApiComicsComicIdChaptersRoute: typeof ApiComicsComicIdChaptersRoute
-  ApiComicsComicIdCreditsRoute: typeof ApiComicsComicIdCreditsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -316,48 +170,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LocaleChar125SignUpRouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
     }
-    '/api/advertisements/{-$advertisementId}': {
-      id: '/api/advertisements/{-$advertisementId}'
-      path: '/api/advertisements/{-$advertisementId}'
-      fullPath: '/api/advertisements/{-$advertisementId}'
-      preLoaderRoute: typeof ApiAdvertisementsChar123AdvertisementIdChar125RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/chapters/$chapterId': {
-      id: '/api/chapters/$chapterId'
-      path: '/api/chapters/$chapterId'
-      fullPath: '/api/chapters/$chapterId'
-      preLoaderRoute: typeof ApiChaptersChapterIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/comics/{-$comicId}': {
-      id: '/api/comics/{-$comicId}'
-      path: '/api/comics/{-$comicId}'
-      fullPath: '/api/comics/{-$comicId}'
-      preLoaderRoute: typeof ApiComicsChar123ComicIdChar125RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/pages/$pageId': {
-      id: '/api/pages/$pageId'
-      path: '/api/pages/$pageId'
-      fullPath: '/api/pages/$pageId'
-      preLoaderRoute: typeof ApiPagesPageIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/recommendations/{-$recommendationId}': {
-      id: '/api/recommendations/{-$recommendationId}'
-      path: '/api/recommendations/{-$recommendationId}'
-      fullPath: '/api/recommendations/{-$recommendationId}'
-      preLoaderRoute: typeof ApiRecommendationsChar123RecommendationIdChar125RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/users/$userId': {
-      id: '/api/users/$userId'
-      path: '/api/users/$userId'
-      fullPath: '/api/users/$userId'
-      preLoaderRoute: typeof ApiUsersUserIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/{-$locale}/chapters/$chapterId': {
       id: '/{-$locale}/chapters/$chapterId'
       path: '/chapters/$chapterId'
@@ -378,41 +190,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/{-$locale}/users/$userId'
       preLoaderRoute: typeof Char123LocaleChar125UsersUserIdRouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
-    }
-    '/api/chapters/$chapterId/credits': {
-      id: '/api/chapters/$chapterId/credits'
-      path: '/credits'
-      fullPath: '/api/chapters/$chapterId/credits'
-      preLoaderRoute: typeof ApiChaptersChapterIdCreditsRouteImport
-      parentRoute: typeof ApiChaptersChapterIdRoute
-    }
-    '/api/chapters/$chapterId/pages': {
-      id: '/api/chapters/$chapterId/pages'
-      path: '/pages'
-      fullPath: '/api/chapters/$chapterId/pages'
-      preLoaderRoute: typeof ApiChaptersChapterIdPagesRouteImport
-      parentRoute: typeof ApiChaptersChapterIdRoute
-    }
-    '/api/comics/$comicId/chapters': {
-      id: '/api/comics/$comicId/chapters'
-      path: '/api/comics/$comicId/chapters'
-      fullPath: '/api/comics/$comicId/chapters'
-      preLoaderRoute: typeof ApiComicsComicIdChaptersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/comics/$comicId/credits': {
-      id: '/api/comics/$comicId/credits'
-      path: '/api/comics/$comicId/credits'
-      fullPath: '/api/comics/$comicId/credits'
-      preLoaderRoute: typeof ApiComicsComicIdCreditsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/users/$userId/works': {
-      id: '/api/users/$userId/works'
-      path: '/works'
-      fullPath: '/api/users/$userId/works'
-      preLoaderRoute: typeof ApiUsersUserIdWorksRouteImport
-      parentRoute: typeof ApiUsersUserIdRoute
     }
   }
 }
@@ -445,43 +222,8 @@ const Char123LocaleChar125RouteRouteWithChildren =
     Char123LocaleChar125RouteRouteChildren,
   )
 
-interface ApiChaptersChapterIdRouteChildren {
-  ApiChaptersChapterIdCreditsRoute: typeof ApiChaptersChapterIdCreditsRoute
-  ApiChaptersChapterIdPagesRoute: typeof ApiChaptersChapterIdPagesRoute
-}
-
-const ApiChaptersChapterIdRouteChildren: ApiChaptersChapterIdRouteChildren = {
-  ApiChaptersChapterIdCreditsRoute: ApiChaptersChapterIdCreditsRoute,
-  ApiChaptersChapterIdPagesRoute: ApiChaptersChapterIdPagesRoute,
-}
-
-const ApiChaptersChapterIdRouteWithChildren =
-  ApiChaptersChapterIdRoute._addFileChildren(ApiChaptersChapterIdRouteChildren)
-
-interface ApiUsersUserIdRouteChildren {
-  ApiUsersUserIdWorksRoute: typeof ApiUsersUserIdWorksRoute
-}
-
-const ApiUsersUserIdRouteChildren: ApiUsersUserIdRouteChildren = {
-  ApiUsersUserIdWorksRoute: ApiUsersUserIdWorksRoute,
-}
-
-const ApiUsersUserIdRouteWithChildren = ApiUsersUserIdRoute._addFileChildren(
-  ApiUsersUserIdRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   Char123LocaleChar125RouteRoute: Char123LocaleChar125RouteRouteWithChildren,
-  ApiAdvertisementsChar123AdvertisementIdChar125Route:
-    ApiAdvertisementsChar123AdvertisementIdChar125Route,
-  ApiChaptersChapterIdRoute: ApiChaptersChapterIdRouteWithChildren,
-  ApiComicsChar123ComicIdChar125Route: ApiComicsChar123ComicIdChar125Route,
-  ApiPagesPageIdRoute: ApiPagesPageIdRoute,
-  ApiRecommendationsChar123RecommendationIdChar125Route:
-    ApiRecommendationsChar123RecommendationIdChar125Route,
-  ApiUsersUserIdRoute: ApiUsersUserIdRouteWithChildren,
-  ApiComicsComicIdChaptersRoute: ApiComicsComicIdChaptersRoute,
-  ApiComicsComicIdCreditsRoute: ApiComicsComicIdCreditsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

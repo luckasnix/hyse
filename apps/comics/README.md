@@ -39,7 +39,7 @@ pn type:check
 
 Commit the [generated files](src/graphql/generated/) with the source changes. The [client preset](codegen.ts) generates typed strings and unmasked fragment types, with custom scalars from [Hyse Contracts](../../packages/contracts/README.md). Import documents in server handlers and use type-only imports in components. `pn type:check` runs `pn cf-typegen` separately for the local Wrangler environment types.
 
-The web UI always loads data from the API, including in development. The [legacy REST routes](src/routes/api/) keep a [frozen catalog](src/routes/api/-catalog.ts) for [parity checks](../api/docs/comics.md#maintaining-the-contract).
+The web UI uses the [API's in-memory catalog](../api/src/modules/comics/mocks/catalog.ts) in both development and production.
 
 ## 🧪 Testing
 

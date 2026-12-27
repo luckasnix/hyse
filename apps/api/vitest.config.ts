@@ -17,7 +17,6 @@ const vitestConfig = defineConfig({
     restoreMocks: true,
     name: "workerd",
     include: ["./test/**/*.test.ts"],
-    globalSetup: ["./test/rest-reference.mjs"],
     watch: false,
   },
 });

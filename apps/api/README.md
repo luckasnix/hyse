@@ -32,7 +32,7 @@ pn type:check
 
 ## 🧪 Testing
 
-Run these commands from `apps/api`. The [test setup](test/rest-reference.mjs) calls the 14 [legacy REST operations](../comics/src/routes/api/) in Node.js for all mock IDs. Vitest sends equivalent GraphQL queries to the Worker and compares complete responses, including order and nullable fields. Neither server needs to be running.
+Run these commands from `apps/api`. The [Comics tests](test/comics.test.ts) send GraphQL queries directly to the Worker for every ID in the [catalog](src/modules/comics/mocks/catalog.ts). They check complete responses, including ordering, nullable fields and relationships. No development server is required.
 
 | Command            | Purpose                      |
 | ------------------ | ---------------------------- |
