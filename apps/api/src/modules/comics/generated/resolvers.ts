@@ -104,6 +104,7 @@ export type Comic = {
   contentWarnings: Array<Scalars['ContentWarning']['output']>;
   thumbnailUrl: Scalars['String']['output'];
   coverUrl: Scalars['String']['output'];
+  socialLinks: SocialLinks;
   chapters: Array<Chapter>;
   credits: Maybe<Array<Credit>>;
 };
@@ -152,7 +153,7 @@ export type UserProfile = {
   coverUrl: Maybe<Scalars['String']['output']>;
   preferredLanguage: Scalars['SupportedLanguage']['output'];
   roles: Array<Scalars['ComicRole']['output']>;
-  socialLinks: UserSocialLinks;
+  socialLinks: SocialLinks;
 };
 
 export type UserPreferences = {
@@ -161,8 +162,8 @@ export type UserPreferences = {
   readingAxis: ReadingAxis;
 };
 
-export type UserSocialLinks = {
-  __typename?: 'UserSocialLinks';
+export type SocialLinks = {
+  __typename?: 'SocialLinks';
   x: Maybe<Scalars['String']['output']>;
   instagram: Maybe<Scalars['String']['output']>;
 };
@@ -291,7 +292,7 @@ export type ResolversTypes = {
   User: ResolverTypeWrapper<UserRecord>;
   UserProfile: ResolverTypeWrapper<UserProfile>;
   UserPreferences: ResolverTypeWrapper<UserPreferences>;
-  UserSocialLinks: ResolverTypeWrapper<UserSocialLinks>;
+  SocialLinks: ResolverTypeWrapper<SocialLinks>;
   UserComicWork: ResolverTypeWrapper<Omit<UserComicWork, 'comic'> & { comic: ResolversTypes['Comic'] }>;
   Recommendation: ResolverTypeWrapper<RecommendationRecord>;
   Advertisement: ResolverTypeWrapper<Advertisement>;
@@ -319,7 +320,7 @@ export type ResolversParentTypes = {
   User: UserRecord;
   UserProfile: UserProfile;
   UserPreferences: UserPreferences;
-  UserSocialLinks: UserSocialLinks;
+  SocialLinks: SocialLinks;
   UserComicWork: Omit<UserComicWork, 'comic'> & { comic: ResolversParentTypes['Comic'] };
   Recommendation: RecommendationRecord;
   Advertisement: Advertisement;
@@ -378,6 +379,7 @@ export type ComicResolvers<ContextType = ComicsContext, ParentType extends Resol
   contentWarnings?: Resolver<Array<ResolversTypes['ContentWarning']>, ParentType, ContextType>;
   thumbnailUrl?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   coverUrl?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  socialLinks?: Resolver<ResolversTypes['SocialLinks'], ParentType, ContextType>;
   chapters?: Resolver<Array<ResolversTypes['Chapter']>, ParentType, ContextType>;
   credits?: Resolver<Maybe<Array<ResolversTypes['Credit']>>, ParentType, ContextType>;
 };
@@ -421,7 +423,7 @@ export type UserProfileResolvers<ContextType = ComicsContext, ParentType extends
   coverUrl?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   preferredLanguage?: Resolver<ResolversTypes['SupportedLanguage'], ParentType, ContextType>;
   roles?: Resolver<Array<ResolversTypes['ComicRole']>, ParentType, ContextType>;
-  socialLinks?: Resolver<ResolversTypes['UserSocialLinks'], ParentType, ContextType>;
+  socialLinks?: Resolver<ResolversTypes['SocialLinks'], ParentType, ContextType>;
 };
 
 export type UserPreferencesResolvers<ContextType = ComicsContext, ParentType extends ResolversParentTypes['UserPreferences'] = ResolversParentTypes['UserPreferences']> = {
@@ -429,7 +431,7 @@ export type UserPreferencesResolvers<ContextType = ComicsContext, ParentType ext
   readingAxis?: Resolver<ResolversTypes['ReadingAxis'], ParentType, ContextType>;
 };
 
-export type UserSocialLinksResolvers<ContextType = ComicsContext, ParentType extends ResolversParentTypes['UserSocialLinks'] = ResolversParentTypes['UserSocialLinks']> = {
+export type SocialLinksResolvers<ContextType = ComicsContext, ParentType extends ResolversParentTypes['SocialLinks'] = ResolversParentTypes['SocialLinks']> = {
   x?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   instagram?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
 };
@@ -474,7 +476,7 @@ export type Resolvers<ContextType = ComicsContext> = {
   User?: UserResolvers<ContextType>;
   UserProfile?: UserProfileResolvers<ContextType>;
   UserPreferences?: UserPreferencesResolvers<ContextType>;
-  UserSocialLinks?: UserSocialLinksResolvers<ContextType>;
+  SocialLinks?: SocialLinksResolvers<ContextType>;
   UserComicWork?: UserComicWorkResolvers<ContextType>;
   Recommendation?: RecommendationResolvers<ContextType>;
   Advertisement?: AdvertisementResolvers<ContextType>;

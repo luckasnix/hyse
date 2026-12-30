@@ -22,7 +22,9 @@ export type ComicDetailsQueryVariables = Exact<{
 }>;
 
 
-export type ComicDetailsQuery = { comic: { title: string, synopsis: string, coverUrl: string, genres: Array<ComicGenre>, chapters: Array<{ id: string, title: string, synopsis: string }>, credits: Array<{ roles: Array<ComicRole>, user: { id: string, username: string, avatarUrl: string | null } }> | null } | null };
+export type ComicDetailsQuery = { comic: { title: string, synopsis: string, coverUrl: string, genres: Array<ComicGenre>, socialLinks: { x: string | null, instagram: string | null }, chapters: Array<{ id: string, title: string, synopsis: string }>, credits: Array<{ roles: Array<ComicRole>, user: { id: string, username: string, avatarUrl: string | null } }> | null } | null };
+
+export type SocialLinksFragment = { x: string | null, instagram: string | null };
 
 export type ChapterItemFragment = { id: string, title: string, synopsis: string };
 
@@ -74,6 +76,12 @@ export class TypedDocumentString<TResult, TVariables>
     return this.value;
   }
 }
+export const SocialLinksFragmentDoc = new TypedDocumentString(`
+    fragment SocialLinks on SocialLinks {
+  x
+  instagram
+}
+    `, {"fragmentName":"SocialLinks"}) as unknown as TypedDocumentString<SocialLinksFragment, unknown>;
 export const ChapterItemFragmentDoc = new TypedDocumentString(`
     fragment ChapterItem on Chapter {
   id
@@ -105,6 +113,9 @@ export const ComicDetailsDocument = new TypedDocumentString(`
     synopsis
     coverUrl
     genres
+    socialLinks {
+      ...SocialLinks
+    }
     chapters {
       ...ChapterItem
     }
@@ -113,7 +124,11 @@ export const ComicDetailsDocument = new TypedDocumentString(`
     }
   }
 }
-    fragment ChapterItem on Chapter {
+    fragment SocialLinks on SocialLinks {
+  x
+  instagram
+}
+fragment ChapterItem on Chapter {
   id
   title
   synopsis
@@ -161,8 +176,7 @@ export const ProfileDocument = new TypedDocumentString(`
       avatarUrl
       coverUrl
       socialLinks {
-        x
-        instagram
+        ...SocialLinks
       }
     }
     works {
@@ -173,7 +187,11 @@ export const ProfileDocument = new TypedDocumentString(`
     }
   }
 }
-    fragment ComicThumbnail on Comic {
+    fragment SocialLinks on SocialLinks {
+  x
+  instagram
+}
+fragment ComicThumbnail on Comic {
   id
   title
   thumbnailUrl

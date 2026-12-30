@@ -1,3 +1,8 @@
+fragment SocialLinks on SocialLinks {
+  x
+  instagram
+}
+
 fragment ChapterItem on Chapter {
   id
   title

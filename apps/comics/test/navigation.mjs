@@ -115,11 +115,13 @@ test("client navigation reuses loaders and loads chapter credits only when opene
   await text("Trending now").waitFor();
   expectCalls(0);
   await button("Read").first().click();
+  await page.getByRole("link", { name: "Metaverse Cavalry on X" }).waitFor();
   await selectTab("Credits");
   await text("@luckasnix").waitFor();
   expectCalls(1);
   await text("@luckasnix").click();
   await text("Kasnix").waitFor();
+  await page.getByRole("link", { name: "Kasnix on Instagram" }).waitFor();
   await text("Writer").waitFor();
   expectCalls(1);
   await text("Metaverse Cavalry").click();

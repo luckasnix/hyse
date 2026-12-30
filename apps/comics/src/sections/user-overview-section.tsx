@@ -1,10 +1,9 @@
-import IconButton from "@mui/material/IconButton";
 import Stack from "@mui/material/Stack";
 import type { SxProps, Theme } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
-import { IconBrandInstagram, IconBrandX } from "@tabler/icons-react";
 import type { CSSProperties } from "react";
 
+import { SocialLinks } from "#/components/social-links.tsx";
 import { imageDimensions } from "#/constants/common.ts";
 import type { ProfileQuery } from "#/graphql/generated/graphql.ts";
 
@@ -50,11 +49,6 @@ const socialLinksStyle: SxProps<Theme> = {
   marginTop: 0.5,
 };
 
-const socialLinkButtonStyle: SxProps<Theme> = {
-  color: "text.secondary",
-  borderRadius: 1,
-};
-
 export type UserOverviewSectionProps = Readonly<
   NonNullable<ProfileQuery["user"]>["profile"]
 >;
@@ -67,8 +61,6 @@ export const UserOverviewSection = ({
   socialLinks,
 }: UserOverviewSectionProps) => {
   const profileName = displayName ?? username;
-
-  const hasSocialLinks = Boolean(socialLinks.x || socialLinks.instagram);
 
   return (
     <Stack component="section" sx={containerStyle}>
@@ -92,36 +84,11 @@ export const UserOverviewSection = ({
           </Typography>
         </Stack>
       </Stack>
-      {hasSocialLinks && (
-        <Stack direction="row" spacing={0.5} sx={socialLinksStyle}>
-          {socialLinks.x && (
-            <IconButton
-              aria-label={`${profileName} on X`}
-              component="a"
-              href={socialLinks.x}
-              target="_blank"
-              rel="noopener noreferrer"
-              size="small"
-              sx={socialLinkButtonStyle}
-            >
-              <IconBrandX />
-            </IconButton>
-          )}
-          {socialLinks.instagram && (
-            <IconButton
-              aria-label={`${profileName} on Instagram`}
-              component="a"
-              href={socialLinks.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              size="small"
-              sx={socialLinkButtonStyle}
-            >
-              <IconBrandInstagram />
-            </IconButton>
-          )}
-        </Stack>
-      )}
+      <SocialLinks
+        name={profileName}
+        links={socialLinks}
+        sx={socialLinksStyle}
+      />
     </Stack>
   );
 };

@@ -52,6 +52,10 @@ export const comicWithUnavailableCreditsMock: NonNullable<
   synopsis: easternComicMock.synopsis,
   coverUrl: "https://cdn.example.com/night-rail/cover.webp",
   genres: ["adventure", "supernatural"],
+  socialLinks: {
+    x: null,
+    instagram: null,
+  },
   chapters: orderedChaptersMock,
   credits: null,
 };

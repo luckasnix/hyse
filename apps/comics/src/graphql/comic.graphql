@@ -4,6 +4,9 @@ query ComicDetails($id: ID!) {
     synopsis
     coverUrl
     genres
+    socialLinks {
+      ...SocialLinks
+    }
     chapters {
       ...ChapterItem
     }

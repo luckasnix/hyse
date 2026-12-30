@@ -55,6 +55,7 @@ type Comic {
   contentWarnings: [ContentWarning!]!
   thumbnailUrl: String!
   coverUrl: String!
+  socialLinks: SocialLinks!
   chapters: [Chapter!]!
   credits: [Credit!]
 }
@@ -98,7 +99,7 @@ type UserProfile {
   coverUrl: String
   preferredLanguage: SupportedLanguage!
   roles: [ComicRole!]!
-  socialLinks: UserSocialLinks!
+  socialLinks: SocialLinks!
 }
 
 type UserPreferences {
@@ -106,7 +107,7 @@ type UserPreferences {
   readingAxis: ReadingAxis!
 }
 
-type UserSocialLinks {
+type SocialLinks {
   x: String
   instagram: String
 }

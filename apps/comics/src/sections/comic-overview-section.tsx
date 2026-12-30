@@ -4,6 +4,7 @@ import type { SxProps, Theme } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
 import type { CSSProperties } from "react";
 
+import { SocialLinks } from "#/components/social-links.tsx";
 import { imageDimensions } from "#/constants/common.ts";
 import type { ComicDetailsQuery } from "#/graphql/generated/graphql.ts";
 
@@ -35,6 +36,7 @@ export const ComicOverviewSection = ({ comic }: ComicOverviewSectionProps) => (
   <Stack component="section" spacing={2} sx={containerStyle}>
     <img src={comic.coverUrl} alt={`${comic.title} cover`} style={imageStyle} />
     <Typography variant="h1">{comic.title}</Typography>
+    <SocialLinks name={comic.title} links={comic.socialLinks} />
     <Typography variant="body1" sx={synopsisStyle}>
       {comic.synopsis}
     </Typography>

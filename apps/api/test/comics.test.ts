@@ -20,13 +20,12 @@ const execute = async (query: string, id?: string) => {
 };
 
 describe("Comics GraphQL catalog", () => {
-  const comicFields =
-    "id structure orientation direction genres contentWarnings title synopsis thumbnailUrl coverUrl";
+  const socialFields = "socialLinks { x instagram }";
+  const comicFields = `id structure orientation direction genres contentWarnings title synopsis thumbnailUrl coverUrl ${socialFields}`;
   const chapterFields = "id comicId title synopsis";
   const pageFields =
     "id chapterId imageUrl imageWidth imageHeight backgroundTexture";
-  const profileFields =
-    "id username displayName avatarUrl coverUrl preferredLanguage roles socialLinks { x instagram }";
+  const profileFields = `id username displayName avatarUrl coverUrl preferredLanguage roles ${socialFields}`;
   const creditFields = `roles user { ${profileFields} }`;
   const recommendationFields = `id title comics { ${comicFields} }`;
   const adFields = "id imageUrl cta { url label position tone }";

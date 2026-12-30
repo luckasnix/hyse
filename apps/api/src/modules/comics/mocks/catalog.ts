@@ -14,6 +14,10 @@ export const catalog: Catalog = {
         "In a vast medieval world set within the Metaverse, a young warrior is summoned to face a looming threat that corrupts the very fabric of this digital reality: a powerful demon bent on destruction.",
       thumbnailUrl: "https://cdn.hyse.app/comics/metaverse-cavalry/th.webp",
       coverUrl: "https://cdn.hyse.app/comics/metaverse-cavalry/cv.webp",
+      socialLinks: {
+        x: "https://x.com/metaversecavalry",
+        instagram: "https://www.instagram.com/metaversecavalry",
+      },
     },
     {
       id: "LPLc5tsY",
@@ -27,6 +31,10 @@ export const catalog: Catalog = {
         "In a world where ancient civilizations left secrets buried in forgotten temples, a young archaeologist embarks on risky expeditions in search of relics that could change the fate of humanity.",
       thumbnailUrl: "https://cdn.hyse.app/comics/forbidden-treasures/th.webp",
       coverUrl: "https://cdn.hyse.app/comics/forbidden-treasures/cv.webp",
+      socialLinks: {
+        x: null,
+        instagram: "https://www.instagram.com/forbiddentreasures",
+      },
     },
     {
       id: "iEdqrCrJ",
@@ -40,6 +48,10 @@ export const catalog: Catalog = {
         "From the streets to the world stage, a young skater chases his dream of becoming the greatest of all time. With every trick, every fall, and every victory, his passion burns brighter.",
       thumbnailUrl: "https://cdn.hyse.app/comics/skate-champion/th.webp",
       coverUrl: "https://cdn.hyse.app/comics/skate-champion/cv.webp",
+      socialLinks: {
+        x: "https://x.com/skatechampion",
+        instagram: null,
+      },
     },
     {
       id: "t7uzBpFU",
@@ -53,6 +65,10 @@ export const catalog: Catalog = {
         "On the high seas, a fearless pirate captain with an iron will, a missing leg, and a single eye chases the ultimate treasure. With his loyal crew by his side, he battles storms, enemies, and fate itself.",
       thumbnailUrl: "https://cdn.hyse.app/comics/blood-and-gold/th.webp",
       coverUrl: "https://cdn.hyse.app/comics/blood-and-gold/cv.webp",
+      socialLinks: {
+        x: null,
+        instagram: null,
+      },
     },
     {
       id: "9eaVmAst",
@@ -67,6 +83,10 @@ export const catalog: Catalog = {
       thumbnailUrl:
         "https://cdn.hyse.app/comics/apprentice-of-witchcraft/th.webp",
       coverUrl: "https://cdn.hyse.app/comics/apprentice-of-witchcraft/cv.webp",
+      socialLinks: {
+        x: null,
+        instagram: null,
+      },
     },
     {
       id: "4ShLAvTY",
@@ -80,6 +100,10 @@ export const catalog: Catalog = {
         "In a world where demons prey upon human souls, a warrior priest walks the line between faith and fury. Armed with his sacred blade, he battles the darkness within mankind — and within himself.",
       thumbnailUrl: "https://cdn.hyse.app/comics/the-purifier/th.webp",
       coverUrl: "https://cdn.hyse.app/comics/the-purifier/cv.webp",
+      socialLinks: {
+        x: null,
+        instagram: null,
+      },
     },
   ],
   chapters: [
