@@ -2,7 +2,7 @@
   "name": "hyse-workspace",
   "private": true,
   "license": "SEE LICENSE IN LICENSE.md",
-  "packageManager": "pnpm@12.29.0",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "dev": "pn run dev:all",
     "dev:api": "pn -C apps/api run dev",
@@ -28,7 +28,7 @@
     ]
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "husky": "9.1.7"
